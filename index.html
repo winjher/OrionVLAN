@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>OrionVLAN Creator Hub — Call Center Edition (Philippines &amp; USA)</title>
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#d32f2f" />
+<link rel="apple-touch-icon" href="./icon-omni.png" />
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('omni-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-subtle: #F6F8FF;
+    --bg-canvas: #FBFCFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #1E293B;
+    --text-dark: #0B1437;
+    --text-muted: #64748B;
+    --lavender: #3730A3;
+    --lavender-light: #6366F1;
+    --lavender-soft: #EEF2FF;
+    --lavender-border: #C7D2FE;
+    --green: #0D9488;
+    --green-light: #2DD4BF;
+    --green-soft: #F0FDFA;
+    --teal: #0891B2;
+    --indigo: #4338CA;
+    --amber: #E9B949;
+    --amber-dark: #B45309;
+    --slate: #475569;
+    --danger: #E53935;
+    --danger-soft: #FFEBEE;
+    --surface: #FFFFFF;
+    --dot: #CBD5E1;
+    --scroll-track: #F1F5F9;
+    --scroll-thumb: #CBD5E1;
+    --scroll-hover: #94A3B8;
+    --ok-text: #115E59;
+    --green-border: #CCFBF1;
+    --danger-border: #FFCDD2;
+    --toast-bg: #1E293B;
+    --btn-primary: #3730A3;
+    --btn-hover: #312E81;
+    --btn-success: #0D9488;
+    --btn-success-hover: #0F766E;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 18px rgba(49, 46, 129, 0.12);
+    --radius: 10px;
+    --radius-sm: 7px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --topbar-h: 56px;
+    --quickbar-h: 52px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 6px; border: 2px solid var(--scroll-track); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    min-height: var(--topbar-h);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px;
+    gap: 10px;
+    flex-shrink: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #312E81, #0891B2 70%, #E9B949);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(49, 46, 129, 0.28);
+  }
+  #active-subtitle { display: inline-block; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+  .brand-text h1 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-dark); white-space: nowrap; }
+  .brand-text span { font-size: 11px; color: var(--lavender); font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); display: inline-block; box-shadow: 0 0 0 3px var(--green-soft); flex-shrink: 0; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; font-size: 11.5px; font-weight: 600;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn-xs { padding: 4px 8px; font-size: 10.5px; }
+  .btn-primary { background: var(--btn-primary); border-color: var(--btn-primary); color: #fff; }
+  .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+  .btn-success { background: var(--btn-success); border-color: var(--btn-success); color: #fff; }
+  .btn-success:hover { background: var(--btn-success-hover); border-color: var(--btn-success-hover); }
+  .btn-soft { background: var(--lavender-soft); border-color: var(--lavender-border); color: var(--lavender); }
+  .btn-soft:hover { background: #E0E7FF; }
+  .btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+  .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger-border); }
+  .btn-toggle { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text); }
+  .btn-toggle.active { background: var(--lavender-soft); border-color: var(--lavender); color: var(--lavender); }
+
+  /* Multi-Topology Project Folder Strip */
+  .folder-strip {
+    display: flex; align-items: center; gap: 8px; padding: 5px 12px;
+    background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+    flex-shrink: 0; z-index: 25; overflow-x: auto; white-space: nowrap;
+  }
+  .folder-label {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+    color: var(--lavender); padding: 3px 8px; border-radius: 6px;
+    background: var(--lavender-soft); border: 1px solid var(--lavender-border); flex-shrink: 0;
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .folder-label:hover { background: #E0E7FF; border-color: var(--lavender); }
+
+  /* File Menu Dropdown */
+  .file-menu-wrap { position: relative; display: inline-flex; }
+  .file-dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18); z-index: 100;
+    padding: 6px; display: none; flex-direction: column; gap: 2px;
+  }
+  .file-dropdown.open { display: flex; }
+  .file-menu-heading {
+    font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-muted); padding: 6px 9px 3px;
+  }
+  .file-menu-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 7px 10px; border: none; border-radius: 7px;
+    background: transparent; color: var(--text); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
+  }
+  .file-menu-item:hover { background: var(--lavender-soft); color: var(--lavender); }
+  .file-menu-item span.shortcut { font-size: 10px; color: var(--text-muted); font-family: var(--mono); font-weight: 500; }
+  .file-menu-sep { height: 1px; background: var(--border); margin: 4px 6px; }
+  .file-subfolder-group { display: flex; flex-direction: column; }
+  .file-subfolder-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 6px 10px; border: none; border-radius: 7px;
+    background: transparent; color: var(--text); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
+  }
+  .file-subfolder-toggle:hover { background: var(--lavender-soft); color: var(--lavender); }
+  .file-subfolder-toggle .sf-left { display: inline-flex; align-items: center; gap: 6px; }
+  .file-subfolder-list {
+    display: none; flex-direction: column; gap: 1px;
+    margin: 2px 0 4px 16px; padding-left: 8px;
+    border-left: 1.5px solid var(--lavender-border);
+  }
+  .file-subfolder-group.open .file-subfolder-list { display: flex; }
+  .file-subfolder-group.open .sf-chevron { transform: rotate(90deg); }
+  .sf-chevron { font-size: 10px; color: var(--text-muted); transition: transform 0.15s ease; }
+  .layout-tabs { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+  .layout-tab {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+    border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .layout-tab:hover { border-color: var(--lavender-light); color: var(--text); }
+  .layout-tab.active {
+    background: var(--surface); border-color: var(--lavender); color: var(--lavender);
+    box-shadow: 0 1px 4px rgba(49, 46, 129, 0.16);
+  }
+  .dirty-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
+  .folder-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .save-status { font-size: 10.5px; color: var(--green); font-weight: 600; padding: 0 4px; }
+  .save-status.unsaved { color: var(--amber-dark); }
+
+  /* Main Flex Split-Pane Workspace */
+  .workspace {
+    display: flex; flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; position: relative;
+  }
+
+  .sidebar-left, .sidebar-right {
+    background: var(--surface) !important; opacity: 1 !important; filter: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    z-index: 60; display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+    text-rendering: optimizeLegibility;
+  }
+
+  .sidebar-left {
+    width: 240px; min-width: 240px; border-right: 1px solid var(--border); overflow-y: auto;
+    transition: width 0.22s ease, min-width 0.22s ease, border-color 0.22s ease;
+  }
+  .sidebar-left.collapsed { width: 0; min-width: 0; border-right-color: transparent; overflow: hidden; pointer-events: none; }
+  .sidebar-left-inner { width: 240px; display: flex; flex-direction: column; }
+
+  .sidebar-right {
+    width: 350px; min-width: 350px; border-left: 1px solid var(--border);
+    transition: width 0.22s ease, min-width 0.22s ease, border-color 0.22s ease;
+  }
+  .sidebar-right.collapsed { width: 0; min-width: 0; border-left-color: transparent; overflow: hidden; pointer-events: none; }
+  .sidebar-right-inner { width: 350px; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+
+  .drawer-header-mobile {
+    display: none; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--lavender-soft); border-bottom: 1px solid var(--lavender-border); flex-shrink: 0;
+  }
+  .drawer-header-mobile strong { font-size: 13px; color: var(--lavender); }
+  .drawer-close-btn {
+    min-width: 34px; min-height: 34px; border-radius: 7px; border: 1px solid var(--lavender-border);
+    background: var(--surface); color: var(--lavender); font-weight: 700; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .drawer-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42); z-index: 40;
+  }
+  .drawer-backdrop.open { display: block; }
+
+  .quick-filters { display: flex; gap: 4px; padding: 8px 10px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .filter-pill {
+    flex: 1; padding: 5px 4px; font-size: 10px; font-weight: 700; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); cursor: pointer; text-align: center;
+  }
+  .filter-pill:hover { border-color: var(--lavender-light); color: var(--lavender); }
+  .filter-pill.active { background: var(--btn-primary); border-color: var(--btn-primary); color: #FFFFFF; }
+
+  .accordion-section { border-bottom: 1px solid var(--border); }
+  .accordion-trigger {
+    width: 100%; min-height: 42px; padding: 9px 12px; background: var(--surface); border: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left;
+  }
+  .accordion-trigger:hover { background: var(--bg-subtle); }
+  .accordion-trigger-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .accordion-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); white-space: nowrap; }
+  .accordion-badge {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+    background: var(--lavender-soft); color: var(--lavender); border: 1px solid var(--lavender-border); white-space: nowrap;
+  }
+  .accordion-chevron { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; transition: transform 0.2s ease; }
+  .accordion-section.open .accordion-chevron { transform: rotate(180deg); color: var(--lavender); }
+  .accordion-body { display: none; padding: 2px 12px 12px; }
+  .accordion-section.open .accordion-body { display: block; }
+
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .palette-item {
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: grab; background: var(--bg); user-select: none;
+  }
+  .palette-item:hover { border-color: var(--lavender-light); background: var(--lavender-soft); transform: translateY(-1px); }
+  .palette-item span { font-size: 10px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.2; }
+
+  .cable-options { display: flex; flex-direction: column; gap: 6px; }
+  .cable-btn {
+    display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
+    font-size: 11.5px; font-weight: 600; color: var(--text); cursor: pointer;
+  }
+  .cable-btn:hover { background: var(--bg-subtle); }
+  .cable-btn.active { border-color: var(--lavender); background: var(--lavender-soft); color: var(--lavender); }
+  .cable-swatch { width: 20px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+
+  .vlan-legend-header { display: flex; gap: 6px; margin-bottom: 8px; }
+  .vlan-legend { display: flex; flex-direction: column; gap: 5px; }
+  .vlan-pill {
+    display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 6px;
+    background: var(--bg-subtle); border: 1px solid var(--border); font-size: 11px; cursor: pointer;
+  }
+  .vlan-pill:hover { border-color: var(--lavender-light); }
+  .vlan-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .vlan-pill strong { color: var(--text-dark); font-weight: 700; min-width: 50px; }
+  .vlan-pill span { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+
+  /* Center Canvas Column */
+  .canvas-column { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
+  .edge-tab {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 25;
+    background: var(--surface); border: 1px solid var(--lavender-border); color: var(--lavender);
+    padding: 12px 6px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-md);
+    display: none; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: mixed;
+  }
+  .edge-tab:hover { background: var(--lavender-soft); border-color: var(--lavender); }
+  .edge-tab-left { left: 0; border-left: none; border-radius: 0 8px 8px 0; }
+  .edge-tab-right { right: 0; border-right: none; border-radius: 8px 0 0 8px; }
+  .edge-tab.visible { display: flex; }
+
+  .canvas-wrapper { flex: 1 1 auto; position: relative; background-color: var(--bg-canvas); overflow: auto; min-width: 0; min-height: 0; }
+  .canvas-stage {
+    position: relative; min-width: 960px; min-height: 600px; width: 100%; height: 100%;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .canvas-banner {
+    position: sticky; top: 10px; left: 10px; right: 10px; padding: 0 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none; z-index: 10; gap: 8px; flex-wrap: wrap; height: 0; overflow: visible;
+  }
+  .canvas-chip {
+    pointer-events: auto; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+    color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: var(--shadow-sm); margin-top: 12px;
+  }
+  .canvas-chip.mode-cable { border-color: var(--lavender); background: var(--lavender-soft); color: var(--lavender); }
+  .canvas-chip.mode-sim { border-color: var(--green); background: var(--green-soft); color: var(--ok-text); }
+
+  #network-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; }
+  #nodes-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+  .net-node {
+    position: absolute; width: 142px; padding: 8px 6px 7px; border-radius: var(--radius);
+    background: var(--surface); border: 1.5px solid var(--border-strong);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    display: flex; flex-direction: column; align-items: center; gap: 2.5px;
+    cursor: move; pointer-events: auto; user-select: none; transform: translate(-50%, -50%);
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .net-node:hover { border-color: var(--lavender-light); box-shadow: var(--shadow-md); }
+  .net-node.selected { border-color: var(--lavender); box-shadow: 0 0 0 3px rgba(49, 46, 129, 0.2), var(--shadow-md); }
+  .net-node.cable-source { border-color: var(--green); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.28); }
+  .node-vlan-badge {
+    position: absolute; top: -9px; right: -6px; font-size: 9px; font-weight: 800;
+    padding: 2px 6px; border-radius: 999px; color: #fff; letter-spacing: 0.02em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .node-name { font-size: 10.4px; font-weight: 700; color: var(--text-dark); text-align: center; max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .node-ip { font-size: 9.3px; font-family: var(--mono); color: var(--text-muted); text-align: center; }
+
+  .sim-console { background: var(--surface); border-top: 1px solid var(--border); z-index: 12; overflow: hidden; flex-shrink: 0; }
+  .sim-console-header {
+    padding: 6px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 700; color: var(--text); cursor: pointer;
+  }
+  .sim-console-body {
+    max-height: 94px; overflow-y: auto; padding: 7px 14px; font-family: var(--mono);
+    font-size: 10.5px; line-height: 1.48; display: flex; flex-direction: column; gap: 3px;
+  }
+  .sim-console.collapsed .sim-console-body { display: none; }
+  .log-ok { color: var(--ok-text); font-weight: 600; }
+  .log-info { color: var(--lavender); }
+  .log-drop { color: var(--danger); font-weight: 600; }
+  .log-muted { color: var(--text-muted); }
+
+  /* Right Panel Tabs */
+  .tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--bg-subtle); flex-shrink: 0; }
+  .tab-btn {
+    flex: 1; padding: 11px 6px; font-size: 11.5px; font-weight: 700; border: none;
+    background: transparent; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--lavender); background: var(--surface); border-bottom-color: var(--lavender); }
+  .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; background: var(--surface); }
+  .tab-pane.active { display: flex; }
+
+  .ai-chips { padding: 9px 12px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg-subtle); }
+  .chip-btn {
+    font-size: 10.5px; font-weight: 600; padding: 5px 9px; border-radius: 999px;
+    border: 1px solid var(--lavender-border); background: var(--surface); color: var(--lavender); cursor: pointer;
+  }
+  .chip-btn:hover { background: var(--lavender-soft); border-color: var(--lavender); }
+
+  .chat-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); }
+  .msg { padding: 9px 11px; border-radius: var(--radius); font-size: 12px; line-height: 1.48; max-width: 96%; color: var(--text); }
+  .msg-ai { background: var(--lavender-soft); border: 1px solid var(--lavender-border); align-self: flex-start; }
+  .msg-user { background: var(--green-soft); border: 1px solid var(--green-border); color: var(--ok-text); align-self: flex-end; font-weight: 500; }
+  .msg pre { margin-top: 6px; padding: 7px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-family: var(--mono); font-size: 10px; overflow-x: auto; white-space: pre-wrap; color: var(--text-dark); }
+  .chat-input-bar { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; gap: 6px; background: var(--surface); }
+  .chat-input-bar input { flex: 1; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 12px; color: var(--text); outline: none; }
+  .chat-input-bar input:focus { border-color: var(--lavender); box-shadow: 0 0 0 2px rgba(49, 46, 129, 0.14); }
+
+  .inspector-body { padding: 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; background: var(--surface); }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    font-size: 12px; color: var(--text); background: var(--surface); font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--lavender); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+
+  .cli-toolbar { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg-subtle); }
+  .cli-output { flex: 1; overflow: auto; padding: 12px; background: var(--surface); font-family: var(--mono); font-size: 11px; line-height: 1.55; color: var(--text-dark); white-space: pre; }
+
+  /* Always-Visible Bottom Quick-Toggle Bar */
+  .bottom-quickbar {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    min-height: var(--quickbar-h); background: var(--surface); border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06); flex-shrink: 0; z-index: 50; overflow-x: auto; white-space: nowrap;
+  }
+  .qb-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 36px; padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .qb-btn:hover { border-color: var(--lavender-light); background: var(--lavender-soft); color: var(--lavender); }
+  .qb-btn.active { background: var(--btn-primary); border-color: var(--btn-primary); color: #FFFFFF; box-shadow: 0 2px 8px rgba(49, 46, 129, 0.25); }
+  .qb-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+    display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 14px; width: 100%; max-width: 900px; max-height: 88vh;
+    display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(15,23,42,0.22);
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .modal.modal-sm { max-width: 520px; }
+  .modal-header {
+    padding: 13px 18px; border-bottom: 1px solid var(--border); display: flex;
+    align-items: center; justify-content: space-between; background: var(--lavender-soft);
+  }
+  .modal-header h2 { font-size: 14.5px; color: var(--lavender); }
+  .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .modal-footer { padding: 11px 18px; border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: flex-end; gap: 8px; }
+  .mapping-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .mapping-table th {
+    text-align: left; padding: 8px 10px; background: var(--bg-subtle); border-bottom: 2px solid var(--border);
+    color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .mapping-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: #fff; }
+
+  .toast {
+    position: fixed; bottom: 66px; right: 20px; background: var(--toast-bg); color: #fff;
+    padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 899px) {
+    .drawer-header-mobile { display: flex; }
+    .sidebar-left, .sidebar-right {
+      position: fixed; top: 0; bottom: var(--quickbar-h); z-index: 60;
+      display: none !important; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22); transition: none;
+    }
+    .sidebar-left { left: 0; width: min(300px, 86vw); min-width: 0; }
+    .sidebar-left.drawer-open { display: flex !important; }
+    .sidebar-left-inner { width: 100%; }
+    .sidebar-right { right: 0; width: min(350px, 92vw); min-width: 0; }
+    .sidebar-right.drawer-open { display: flex !important; }
+    .sidebar-right-inner { width: 100%; }
+    .bottom-quickbar { justify-content: flex-start; }
+    .qb-btn { padding: 6px 11px; font-size: 11px; }
+    .sim-console-body { max-height: 76px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* 2027 New Year accents */
+  .topbar { position: relative; }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, #3730A3, #0891B2, #2DD4BF, #E9B949, #3730A3);
+    background-size: 200% 100%; animation: aurora-flow 9s linear infinite; pointer-events: none;
+  }
+  @keyframes aurora-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .topbar::after { animation: none; } }
+
+  /* ===== Dark color mode (Midnight Aurora) ===== */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0E1322;
+    --bg-subtle: #151B2E;
+    --bg-canvas: #0A0F1C;
+    --surface: #151B2E;
+    --dot: #2A3352;
+    --border: #263050;
+    --border-strong: #37426A;
+    --text: #CBD5E1;
+    --text-dark: #F1F5F9;
+    --text-muted: #94A3B8;
+    --lavender: #A5B4FC;
+    --lavender-light: #C7D2FE;
+    --lavender-soft: #1C2247;
+    --lavender-border: #343C78;
+    --green: #2DD4BF;
+    --green-light: #5EEAD4;
+    --green-soft: #0F2A2A;
+    --green-border: #1E4D4A;
+    --teal: #2DD4BF;
+    --indigo: #A5B4FC;
+    --amber: #E9B949;
+    --amber-dark: #F5C96A;
+    --slate: #94A3B8;
+    --danger: #F87171;
+    --danger-soft: #3A1719;
+    --danger-border: #7F2A2E;
+    --ok-text: #5EEAD4;
+    --toast-bg: #334155;
+    --btn-primary: #4F46E5;
+    --btn-hover: #6366F1;
+    --btn-success: #0F766E;
+    --btn-success-hover: #115E59;
+    --scroll-track: #151B2E;
+    --scroll-thumb: #37426A;
+    --scroll-hover: #4B5A85;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="dark"] .file-dropdown { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); }
+  .theme-toggle { width: 30px; height: 30px; padding: 0; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="20 5" transform="rotate(-45 16 16)"/>
+          <circle cx="16" cy="16" r="3.6" fill="#FFFFFF"/>
+          <circle cx="16" cy="16" r="1.2" fill="#3730A3"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>OmniVLAN Creator Hub</h1>
+        <span><i class="status-dot"></i> <em id="active-subtitle" style="font-style:normal;"></em></span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-soft theme-toggle" id="btn-theme" type="button" aria-label="Toggle light or dark mode" title="Toggle light or dark mode"></button>
+      <div class="file-menu-wrap" id="file-menu-wrap">
+        <button class="btn btn-soft" id="btn-file-menu" aria-haspopup="true" aria-expanded="false" title="Open File Menu &amp; Folder Directories">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          File ▾
+        </button>
+        <div class="file-dropdown" id="file-dropdown" role="menu">
+          <div class="file-menu-heading">Open Folder Directory (Subfolders)</div>
+          <div class="file-subfolder-group open">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Call Center (PH &amp; USA)</span>
+              <span class="shortcut">3 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="call_center" data-sub="ph_default">Philippines Branch <span class="shortcut">10.63.x</span></button>
+              <button class="file-menu-item" data-open-dir="call_center" data-sub="us_default">USA Branch <span class="shortcut">10.1.x</span></button>
+              <button class="file-menu-item" data-open-dir="call_center" data-sub="wan_default">WAN Interconnect <span class="shortcut">172.16.1.0/30</span></button>
+            </div>
+          </div>
+          <div class="file-subfolder-group">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Marketing</span>
+              <span class="shortcut">2 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="marketing">Marketing Office (Main) <span class="shortcut">192.168.x</span></button>
+              <button class="file-menu-item" data-open-dir="marketing" data-sub-label="Digital &amp; Media Lab">Digital &amp; Media Lab <span class="shortcut">VLAN 40</span></button>
+            </div>
+          </div>
+          <div class="file-subfolder-group">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Admissions</span>
+              <span class="shortcut">2 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="admissions">Admissions Office (Main) <span class="shortcut">192.168.x</span></button>
+              <button class="file-menu-item" data-open-dir="admissions" data-sub-label="Entrance Exam &amp; Testing">Entrance Exam Lab <span class="shortcut">VLAN 40</span></button>
+            </div>
+          </div>
+          <div class="file-subfolder-group">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Basic Education</span>
+              <span class="shortcut">2 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="basic_education">Basic Ed Campus (Main) <span class="shortcut">192.168.x</span></button>
+              <button class="file-menu-item" data-open-dir="basic_education" data-sub-label="Elem &amp; HS Computer Lab">Elem / HS Lab <span class="shortcut">VLAN 40</span></button>
+            </div>
+          </div>
+          <div class="file-subfolder-group">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Colleges</span>
+              <span class="shortcut">2 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="colleges">Colleges Edition (Main) <span class="shortcut">192.168.x</span></button>
+              <button class="file-menu-item" data-open-dir="colleges" data-sub-label="Research &amp; LMS Core">Research &amp; LMS Core <span class="shortcut">VLAN 20/30</span></button>
+            </div>
+          </div>
+          <div class="file-subfolder-group">
+            <button type="button" class="file-subfolder-toggle">
+              <span class="sf-left"><span class="sf-chevron">▸</span> 📁 Accounting</span>
+              <span class="shortcut">2 editions</span>
+            </button>
+            <div class="file-subfolder-list">
+              <button class="file-menu-item" data-open-dir="accounting">Accounting Office (Main) <span class="shortcut">192.168.x</span></button>
+              <button class="file-menu-item" data-open-dir="accounting" data-sub-label="Cashiering &amp; Payroll">Cashiering &amp; Payroll <span class="shortcut">VLAN 10/40</span></button>
+            </div>
+          </div>
+          <div class="file-menu-sep"></div>
+          <div class="file-menu-heading">Folder &amp; File Actions</div>
+          <button class="file-menu-item" id="fm-new-folder">Create New Folder… <span class="shortcut">New</span></button>
+          <button class="file-menu-item" id="fm-edit-folder">Edit Folder Name… <span class="shortcut">Rename</span></button>
+          <button class="file-menu-item" id="fm-new-layout">New Topology Layout… <span class="shortcut">Ctrl+N</span></button>
+          <button class="file-menu-item" id="fm-save-layout">Save Active Layout <span class="shortcut">Ctrl+S</span></button>
+          <button class="file-menu-item" id="fm-pick-folder">Link OS Folder…</button>
+          <button class="file-menu-item" id="fm-import-json">Import Topology .json…</button>
+        </div>
+      </div>
+      <button class="btn btn-toggle active" id="btn-toggle-left" title="Toggle Left Palette sidebar">« Palette</button>
+      <button class="btn btn-toggle active" id="btn-toggle-right" title="Toggle Right Inspector / AI sidebar">Inspector / AI »</button>
+      <button class="btn btn-soft" id="btn-open-mapping" title="View Philippines & USA VLAN Mapping Table">VLAN Mapping</button>
+      <button class="btn btn-success" id="btn-run-sim">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Run Simulation
+      </button>
+      <button class="btn" id="btn-export-html" title="Download standalone HTML snapshot">Export HTML</button>
+    </div>
+  </header>
+
+  <!-- Project Folder & Multiple Topology Layouts Bar -->
+  <div class="folder-strip" role="region" aria-label="Workspace Folder and Topology Layouts">
+    <span class="folder-label" id="folder-label" title="Click to rename active folder">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span id="folder-name-text">Call Center Workspace (PH &amp; US)</span>
+    </span>
+    <button class="btn btn-primary btn-xs" id="btn-new-folder" title="Create a new custom folder">+ New Folder</button>
+    <button class="btn btn-xs" id="btn-edit-folder" title="Edit active folder name">✎ Edit Folder</button>
+
+    <div class="layout-tabs" id="layout-tabs" role="tablist"></div>
+
+    <span class="save-status" id="save-status">Saved ✓</span>
+
+    <div class="folder-actions">
+      <button class="btn btn-primary btn-xs" id="btn-new-layout" title="Create new topology layout (Ctrl+N)">+ New (Ctrl+N)</button>
+      <button class="btn btn-success btn-xs" id="btn-save-layout" title="Save active layout to folder (Ctrl+S)">Save (Ctrl+S)</button>
+      <button class="btn btn-xs" id="btn-edit-layout" title="Rename or edit layout settings">Edit Layout</button>
+      <button class="btn btn-xs" id="btn-dup-layout" title="Duplicate active layout">Duplicate</button>
+      <button class="btn btn-danger btn-xs" id="btn-del-layout" title="Delete active layout">Delete</button>
+      <button class="btn btn-soft btn-xs" id="btn-pick-folder" title="Link a real OS folder for Ctrl+S saving">Pick Folder</button>
+      <button class="btn btn-xs" id="btn-import-json" title="Import topology .json file">Import .json</button>
+      <input type="file" id="file-import-json" accept=".json,application/json" style="display:none;" />
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left" id="sidebar-left" aria-label="Device Palette, Cabling and VLAN Legend">
+      <div class="sidebar-left-inner">
+        <div class="drawer-header-mobile">
+          <strong>Palette &amp; Network Tools</strong>
+          <button class="drawer-close-btn" id="btn-close-left-drawer" aria-label="Close palette drawer">✕</button>
+        </div>
+
+        <div class="quick-filters" role="group" aria-label="Filter left sidebar sections">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="palette">Palette</button>
+          <button class="filter-pill" data-filter="cables">Cables</button>
+          <button class="filter-pill" data-filter="legend">Legend</button>
+        </div>
+
+        <div class="accordion-section open" id="acc-palette">
+          <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="body-palette">
+            <span class="accordion-trigger-left">
+              <span class="accordion-title">Device Palette</span>
+              <span class="accordion-badge">10 objects</span>
+            </span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body" id="body-palette">
+            <div class="palette-grid" id="device-palette"></div>
+          </div>
+        </div>
+
+        <div class="accordion-section open" id="acc-cables">
+          <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="body-cables">
+            <span class="accordion-trigger-left">
+              <span class="accordion-title">Cabling &amp; Tools</span>
+              <span class="accordion-badge" id="cable-status-badge">Select</span>
+            </span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body" id="body-cables">
+            <div class="cable-options">
+              <button class="cable-btn active" data-cable="select" id="btn-cable-select"><span class="cable-swatch" style="background:#64748B;"></span>Select / Drag</button>
+              <button class="cable-btn" data-cable="straight"><span class="cable-swatch" style="background:#0D9488;"></span>Copper Straight</button>
+              <button class="cable-btn" data-cable="crossover"><span class="cable-swatch" style="background:#B45309; border-top:2px dashed #B45309;"></span>Copper Crossover</button>
+              <button class="cable-btn" data-cable="trunk"><span class="cable-swatch" style="background:#3730A3; height:4px;"></span>Fiber Trunk (802.1Q)</button>
+              <button class="btn btn-danger" id="btn-clear-links" style="margin-top:4px; justify-content:center;">Clear Links</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-section open" id="acc-legend">
+          <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="body-legend">
+            <span class="accordion-trigger-left">
+              <span class="accordion-title">VLAN Legend</span>
+              <span class="accordion-badge" id="vlan-count-badge">6 VLANs</span>
+            </span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body" id="body-legend">
+            <div class="vlan-legend-header">
+              <button class="btn btn-primary btn-xs" id="btn-add-vlan" style="flex:1; justify-content:center;">+ VLAN</button>
+              <button class="btn btn-soft btn-xs" id="btn-manage-vlans" style="flex:1; justify-content:center;">Manage VLANs</button>
+            </div>
+            <div class="vlan-legend" id="vlan-legend"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Scrollable Canvas + Pinned Console -->
+    <div class="canvas-column">
+      <button class="edge-tab edge-tab-left" id="edge-tab-left" title="Expand Palette sidebar">Palette »</button>
+      <button class="edge-tab edge-tab-right" id="edge-tab-right" title="Expand Inspector / AI sidebar">« Panel</button>
+
+      <main class="canvas-wrapper" id="canvas-wrapper">
+        <div class="canvas-banner">
+          <div class="canvas-chip" id="mode-indicator">
+            <span class="status-dot"></span> Select / Drag Mode — Philippines Branch Active
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="canvas-chip" id="btn-sim-acl" style="cursor:pointer; border-color:var(--danger-border); color:var(--danger);">
+              Test Guest → CRM/PBX ACL Drop
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <svg id="network-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="nodes-layer"></div>
+        </div>
+      </main>
+
+      <div class="sim-console" id="sim-console">
+        <div class="sim-console-header" id="sim-console-toggle">
+          <span>Live Packet Trace Console (SIP/VoIP / 802.1Q / IPsec VPN PH ↔ USA / ACL-PROTECT-CALLCENTER-CRM)</span>
+          <span style="color:var(--text-muted); font-size:10.5px;">Click to toggle</span>
+        </div>
+        <div class="sim-console-body" id="sim-log">
+          <div class="log-muted">[SYSTEM] OmniVLAN Creator Hub — Call Center Edition (Philippines &amp; USA) initialized.</div>
+          <div class="log-info">[INFO] Active layout: Philippines Branch (10.63.10–99.0/24). Switch tabs for USA Branch (10.1.10–99.0/24) or WAN Interconnect (172.16.1.0/30).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-right" id="sidebar-right" aria-label="Inspector, AI Assistant and Cisco CLI">
+      <div class="sidebar-right-inner">
+        <div class="drawer-header-mobile">
+          <strong>Inspector, AI &amp; Cisco CLI</strong>
+          <button class="drawer-close-btn" id="btn-close-right-drawer" aria-label="Close inspector drawer">✕</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="inspector">Inspector</button>
+          <button class="tab-btn" data-tab="ai">AI Assistant</button>
+          <button class="tab-btn" data-tab="cli">Cisco CLI</button>
+        </div>
+
+        <!-- Inspector Tab -->
+        <div class="tab-pane active" id="tab-inspector">
+          <div class="inspector-body" id="inspector-content">
+            <div class="empty-state">
+              Select any device on the canvas to inspect and edit its <strong>Name, IP Address, VLAN, Role,</strong> or delete the node.
+            </div>
+          </div>
+        </div>
+
+        <!-- Offline AI Assistant Tab -->
+        <div class="tab-pane" id="tab-ai">
+          <div class="ai-chips">
+            <button class="chip-btn" data-prompt="Compare Philippines & USA subnets">PH vs USA Subnets</button>
+            <button class="chip-btn" data-prompt="Explain IPsec VPN Philippines to USA">PH ↔ USA VPN</button>
+            <button class="chip-btn" data-prompt="QoS for VoIP & SIP calls">VoIP / SIP QoS</button>
+            <button class="chip-btn" data-prompt="PCI-DSS & CRM isolation">CRM / PCI Isolation</button>
+            <button class="chip-btn" data-prompt="Show ACL-PROTECT-CALLCENTER-CRM rules">Security ACLs</button>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-ai">
+              <strong>OmniVLAN AI Advisor — Call Center (PH &amp; USA)</strong><br/>
+              I can help you design <strong>Philippines</strong> (<code>10.63.x.0/24</code>) and <strong>USA</strong> (<code>10.1.x.0/24</code>) subnets, configure the <strong>IPsec Site-to-Site VPN</strong> (<code>172.16.1.0/30</code>), prioritize <strong>VoIP / SIP voice traffic</strong> (DSCP EF 46), and audit <code>ACL-PROTECT-CALLCENTER-CRM</code>.
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Ask about PH/USA subnets, VPN, VoIP QoS, CRM, or ACLs..." />
+            <button class="btn btn-primary" id="btn-chat-send">Send</button>
+          </div>
+        </div>
+
+        <!-- Cisco IOS CLI Tab -->
+        <div class="tab-pane" id="tab-cli">
+          <div class="cli-toolbar">
+            <button class="btn btn-primary" id="btn-copy-cli">Copy CLI</button>
+            <button class="btn" id="btn-export-txt">Download .txt</button>
+            <button class="btn" id="btn-export-json">Export .json</button>
+          </div>
+          <div class="cli-output" id="cli-output"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Always-Visible Bottom Quick-Toggle Bar -->
+  <nav class="bottom-quickbar" id="bottom-quickbar" aria-label="Quick panel toggles">
+    <button class="qb-btn" data-quick="palette" id="qb-palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Palette
+    </button>
+    <button class="qb-btn" data-quick="cables" id="qb-cables">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+      Cables
+    </button>
+    <button class="qb-btn" data-quick="legend" id="qb-legend">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="17" r="2"/><line x1="11" y1="7" x2="20" y2="7"/><line x1="11" y1="12" x2="20" y2="12"/><line x1="11" y1="17" x2="20" y2="17"/></svg>
+      Legend
+    </button>
+    <button class="qb-btn active" data-quick="inspector" id="qb-inspector">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Inspector
+    </button>
+    <button class="qb-btn" data-quick="ai" id="qb-ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      AI Assistant
+    </button>
+    <button class="qb-btn" data-quick="cli" id="qb-cli">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      Cisco CLI
+    </button>
+  </nav>
+</div>
+
+<!-- Modal 1: New Topology Layout (Ctrl+N) -->
+<div class="modal-backdrop" id="new-layout-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Create New Topology Layout (Ctrl+N)</h2>
+      <button class="btn btn-xs" id="btn-close-new-layout">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="new-layout-name">Layout Name</label>
+        <input id="new-layout-name" type="text" placeholder="e.g., Cebu Support Site" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="new-layout-folder">Folder / Category Tag</label>
+          <input id="new-layout-folder" type="text" value="Call Center Workspace (PH &amp; US)" />
+        </div>
+        <div class="form-group">
+          <label for="new-layout-template">Starting Template</label>
+          <select id="new-layout-template">
+            <option value="blank">Blank Canvas</option>
+            <option value="philippines" selected>Philippines Branch (Manila/Imus)</option>
+            <option value="usa">USA Branch (Austin/Dallas)</option>
+            <option value="wan">WAN Interconnect (PH ↔ USA)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="new-layout-notes">Description / Notes</label>
+        <textarea id="new-layout-notes" rows="2" placeholder="Optional notes about VoIP QoS, SIP trunks, or PCI isolation..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btn-cancel-new-layout">Cancel</button>
+      <button class="btn btn-primary" id="btn-confirm-new-layout">Create Layout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Edit / Rename Layout -->
+<div class="modal-backdrop" id="edit-layout-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Edit Topology Layout</h2>
+      <button class="btn btn-xs" id="btn-close-edit-layout">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="edit-layout-name">Layout Name</label>
+        <input id="edit-layout-name" type="text" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-layout-folder">Folder / Category Tag</label>
+          <input id="edit-layout-folder" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="edit-layout-size">Canvas Size Preset</label>
+          <select id="edit-layout-size">
+            <option value="960x600">Standard (960 × 600)</option>
+            <option value="1280x720">Wide (1280 × 720)</option>
+            <option value="1600x900">Extra Large (1600 × 900)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="edit-layout-notes">Description / Notes</label>
+        <textarea id="edit-layout-notes" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btn-cancel-edit-layout">Cancel</button>
+      <button class="btn btn-primary" id="btn-confirm-edit-layout">Save Layout Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Manage VLANs -->
+<div class="modal-backdrop" id="vlan-manager-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Manage VLANs — Create, Name, Edit &amp; Delete</h2>
+      <button class="btn btn-xs" id="btn-close-vlan-manager">Close</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:12px;">
+        <div style="font-size:12px; font-weight:700; color:var(--lavender); margin-bottom:8px;" id="vlan-form-heading">Add New VLAN</div>
+        <div class="form-row" style="grid-template-columns: 90px 1fr 70px;">
+          <div class="form-group">
+            <label>VLAN ID</label>
+            <input id="vf-id" type="number" min="1" max="4094" placeholder="60" />
+          </div>
+          <div class="form-group">
+            <label>VLAN Name</label>
+            <input id="vf-name" type="text" placeholder="e.g., QA & Call Recording" />
+          </div>
+          <div class="form-group">
+            <label>Color</label>
+            <input id="vf-color" type="color" value="#3730A3" style="padding:2px; height:34px; cursor:pointer;" />
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:8px;">
+          <div class="form-group">
+            <label>Subnet</label>
+            <input id="vf-subnet" type="text" placeholder="10.63.60.0/24" />
+          </div>
+          <div class="form-group">
+            <label>Default Gateway</label>
+            <input id="vf-gw" type="text" placeholder="10.63.60.1" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:8px;">
+          <label>Security Policy</label>
+          <input id="vf-policy" type="text" placeholder="e.g., Restricted QA audio archive access" />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end;">
+          <button class="btn btn-xs" id="btn-vf-reset">Reset Form</button>
+          <button class="btn btn-primary btn-xs" id="btn-vf-save">Add VLAN</button>
+        </div>
+      </div>
+
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th>VLAN</th>
+            <th>Name</th>
+            <th>Subnet / Gateway</th>
+            <th>Security Policy</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="vlan-manager-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: VLAN Mapping Table -->
+<div class="modal-backdrop" id="mapping-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Call Center VLAN Mapping Table (Philippines &amp; USA)</h2>
+      <button class="btn btn-xs" id="btn-close-mapping">Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px; color:var(--text-muted);">
+        Unified VLAN numbering ensures identical VoIP QoS, SIP routing, and <code>ACL-PROTECT-CALLCENTER-CRM</code> policies across both <strong>Philippines</strong> (<code>10.63.x.0/24</code>) and <strong>USA</strong> (<code>10.1.x.0/24</code>) over the <code>172.16.1.0/30</code> IPsec VPN tunnel.
+      </p>
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th>VLAN</th>
+            <th>Role / Department</th>
+            <th>Active Layout Subnet / GW</th>
+            <th>Security Policy</th>
+          </tr>
+        </thead>
+        <tbody id="mapping-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: Edit Folder Name -->
+<div class="modal-backdrop" id="edit-folder-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Edit Folder Name</h2>
+      <button class="btn btn-xs" id="btn-close-edit-folder">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="inp-folder-name">Folder Directory Name</label>
+        <input id="inp-folder-name" type="text" placeholder="e.g., Marketing, Admissions, Basic Education, Colleges, Accounting" />
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted);">
+        Renames the active workspace folder shown in the folder strip and saved inside exported JSON/CLI headers.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btn-cancel-edit-folder">Cancel</button>
+      <button class="btn btn-primary" id="btn-confirm-edit-folder">Save Folder Name</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6: Create New Folder -->
+<div class="modal-backdrop" id="new-folder-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Create New Folder</h2>
+      <button class="btn btn-xs" id="btn-close-new-folder">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="inp-new-folder-name">New Folder Name</label>
+        <input id="inp-new-folder-name" type="text" placeholder="e.g., Human Resources, Library, Cebu Branch" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="inp-new-folder-layout">First Layout Name</label>
+          <input id="inp-new-folder-layout" type="text" placeholder="e.g., Main Office" />
+        </div>
+        <div class="form-group">
+          <label for="inp-new-folder-template">Starting Template</label>
+          <select id="inp-new-folder-template">
+            <option value="philippines" selected>Philippines Branch (10.63.x)</option>
+            <option value="usa">USA Branch (10.1.x)</option>
+            <option value="wan">WAN Interconnect (172.16.1.0/30)</option>
+            <option value="blank">Blank Canvas</option>
+          </select>
+        </div>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted);">
+        Creates a new folder directory with an initial topology layout and adds it to the <strong>File ▾</strong> menu.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btn-cancel-new-folder">Cancel</button>
+      <button class="btn btn-primary" id="btn-confirm-new-folder">Create Folder</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'omnivlan_callcenter_ph_us_v1';
+
+  /* ======================================================================
+   * 1. BUILT-IN VLAN DEFINITIONS (PHILIPPINES & USA)
+   * ====================================================================== */
+  const PH_VLANS = [
+    { id: 10, color: '#2DD4BF', name: 'Agent Floor Workstations',   subnet: '10.63.10.0/24', gw: '10.63.10.1', policy: 'Agent desktops; HTTPS to CRM (VLAN 40)' },
+    { id: 20, color: '#6366F1', name: 'VoIP & Softphones (SIP)',    subnet: '10.63.20.0/24', gw: '10.63.20.1', policy: 'DSCP EF (46) strict priority QoS for voice' },
+    { id: 30, color: '#0891B2', name: 'Supervisors, QA & Training', subnet: '10.63.30.0/24', gw: '10.63.30.1', policy: 'Call barge/listen & QA dashboard access' },
+    { id: 40, color: '#4338CA', name: 'CRM, PBX & Recording Srv',   subnet: '10.63.40.0/24', gw: '10.63.40.1', policy: 'Protected by ACL-PROTECT-CALLCENTER-CRM' },
+    { id: 50, color: '#E9B949', name: 'Guest & Lobby Wi-Fi',        subnet: '10.63.50.0/24', gw: '10.63.50.1', policy: 'Internet-only; DENY to VLAN 10, 20, 40 & 99' },
+    { id: 99, color: '#475569', name: 'IT Mgmt & CCTV NVR',         subnet: '10.63.99.0/24', gw: '10.63.99.1', policy: 'Native VLAN; SSH/SNMP & NVR storage' }
+  ];
+
+  const US_VLANS = [
+    { id: 10, color: '#2DD4BF', name: 'Agent Floor Workstations',   subnet: '10.1.10.0/24', gw: '10.1.10.1', policy: 'Agent desktops; HTTPS to CRM (VLAN 40)' },
+    { id: 20, color: '#6366F1', name: 'VoIP & Softphones (SIP)',    subnet: '10.1.20.0/24', gw: '10.1.20.1', policy: 'DSCP EF (46) strict priority QoS for voice' },
+    { id: 30, color: '#0891B2', name: 'Supervisors, QA & Training', subnet: '10.1.30.0/24', gw: '10.1.30.1', policy: 'Call barge/listen & QA dashboard access' },
+    { id: 40, color: '#4338CA', name: 'CRM, PBX & Recording Srv',   subnet: '10.1.40.0/24', gw: '10.1.40.1', policy: 'Protected by ACL-PROTECT-CALLCENTER-CRM' },
+    { id: 50, color: '#E9B949', name: 'Guest & Lobby Wi-Fi',        subnet: '10.1.50.0/24', gw: '10.1.50.1', policy: 'Internet-only; DENY to VLAN 10, 20, 40 & 99' },
+    { id: 99, color: '#475569', name: 'IT Mgmt & CCTV NVR',         subnet: '10.1.99.0/24', gw: '10.1.99.1', policy: 'Native VLAN; SSH/SNMP & NVR storage' }
+  ];
+
+  const WAN_VLANS = [
+    { id: 20, color: '#6366F1', name: 'Cross-Site SIP/VoIP Trunk',   subnet: '10.63.20.0/24 ↔ 10.1.20.0/24', gw: '172.16.1.1', policy: 'Prioritized SIP/RTP voice over IPsec VPN' },
+    { id: 40, color: '#4338CA', name: 'CRM & Call Recording Sync',   subnet: '10.63.40.0/24 ↔ 10.1.40.0/24', gw: '172.16.1.2', policy: 'Encrypted database replication (TCP 443)' },
+    { id: 50, color: '#E9B949', name: 'Guest Wi-Fi (Local Breakout)',subnet: 'Local NAT only',                gw: 'ISP',        policy: 'Explicit DENY over VPN tunnel' },
+    { id: 99, color: '#475569', name: 'IPsec VPN Tunnel Transit',    subnet: '172.16.1.0/30',                 gw: '172.16.1.1', policy: 'AES-256 / SHA-256 IKEv2 Site-to-Site Tunnel' }
+  ];
+
+  const DEVICE_TYPES = [
+    { type: 'router',   label: 'Gateway Router', defaultVlan: 99, prefix: 'R' },
+    { type: 'l3switch', label: 'Core L3 Switch', defaultVlan: 99, prefix: 'SW-CORE' },
+    { type: 'l2switch', label: 'Access Switch',  defaultVlan: 10, prefix: 'SW-ACC' },
+    { type: 'pc',       label: 'Agent PC',       defaultVlan: 10, prefix: 'PC-AGT' },
+    { type: 'phone',    label: 'IP Phone (SIP)', defaultVlan: 20, prefix: 'SIP' },
+    { type: 'vip',      label: 'QA / Lead Desk', defaultVlan: 30, prefix: 'PC-SUP' },
+    { type: 'server',   label: 'CRM / PBX Srv',  defaultVlan: 40, prefix: 'SRV' },
+    { type: 'ap',       label: 'Wireless AP',    defaultVlan: 50, prefix: 'AP' },
+    { type: 'printer',  label: 'Printer',        defaultVlan: 10, prefix: 'PRT' },
+    { type: 'cctv',     label: 'CCTV / NVR',     defaultVlan: 99, prefix: 'NVR' }
+  ];
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const slugify = (s) => (s || 'layout').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'layout';
+
+  function buildTemplate(kind) {
+    if (kind === 'philippines') {
+      return {
+        vlans: clone(PH_VLANS),
+        nodes: [
+          { id: 'r1',     type: 'router',   name: 'R1-PH-MNL-GW',    vlan: 99, ip: '10.63.99.1',  role: 'PH Branch Gateway / VPN', x: 470, y: 88 },
+          { id: 'core',   type: 'l3switch', name: 'SW-CORE-PH',      vlan: 99, ip: '10.63.99.2',  role: 'Core L3 Switch',          x: 470, y: 208 },
+          { id: 'nvr',    type: 'cctv',     name: 'CCTV-NVR-PH',     vlan: 99, ip: '10.63.99.50', role: 'CCTV / NVR Storage',      x: 805, y: 208 },
+          { id: 'acc1',   type: 'l2switch', name: 'SW-ACC-PH-FLR1',  vlan: 10, ip: '10.63.99.11', role: 'Agent Floor Switch',      x: 250, y: 330 },
+          { id: 'acc2',   type: 'l2switch', name: 'SW-ACC-PH-FLR2',  vlan: 30, ip: '10.63.99.12', role: 'QA / Guest Switch',       x: 690, y: 330 },
+          { id: 'agent1', type: 'pc',       name: 'PC-AGT-PH01',     vlan: 10, ip: '10.63.10.11', role: 'Agent Workstation',       x: 110, y: 470 },
+          { id: 'sip1',   type: 'phone',    name: 'SIP-PH-101',      vlan: 20, ip: '10.63.20.11', role: 'IP Softphone (DSCP EF)',  x: 270, y: 470 },
+          { id: 'pbx',    type: 'server',   name: 'SRV-CRM-PBX-PH',  vlan: 40, ip: '10.63.40.10', role: 'CRM & Asterisk/3CX PBX',  x: 430, y: 470 },
+          { id: 'sup1',   type: 'vip',      name: 'PC-SUP-PH01',     vlan: 30, ip: '10.63.30.15', role: 'Supervisor / QA Desk',    x: 630, y: 470 },
+          { id: 'ap',     type: 'ap',       name: 'AP-GUEST-PH',     vlan: 50, ip: '10.63.50.5',  role: 'Lobby Guest AP',          x: 805, y: 470 }
+        ],
+        links: [
+          { id: 'l1', from: 'r1',   to: 'core',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l2', from: 'core', to: 'nvr',    type: 'straight', label: 'VLAN 99' },
+          { id: 'l3', from: 'core', to: 'acc1',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l4', from: 'core', to: 'acc2',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l5', from: 'acc1', to: 'agent1', type: 'straight', label: 'VLAN 10' },
+          { id: 'l6', from: 'acc1', to: 'sip1',   type: 'straight', label: 'VLAN 20 (QoS)' },
+          { id: 'l7', from: 'acc1', to: 'pbx',    type: 'straight', label: 'VLAN 40' },
+          { id: 'l8', from: 'acc2', to: 'sup1',   type: 'straight', label: 'VLAN 30' },
+          { id: 'l9', from: 'acc2', to: 'ap',     type: 'straight', label: 'VLAN 50' }
+        ]
+      };
+    }
+    if (kind === 'usa') {
+      return {
+        vlans: clone(US_VLANS),
+        nodes: [
+          { id: 'r1',     type: 'router',   name: 'R1-US-ATX-GW',    vlan: 99, ip: '10.1.99.1',   role: 'USA Branch Gateway / VPN', x: 470, y: 88 },
+          { id: 'core',   type: 'l3switch', name: 'SW-CORE-US',      vlan: 99, ip: '10.1.99.2',   role: 'Core L3 Switch',           x: 470, y: 208 },
+          { id: 'nvr',    type: 'cctv',     name: 'CCTV-NVR-US',     vlan: 99, ip: '10.1.99.50',  role: 'CCTV / NVR Storage',       x: 805, y: 208 },
+          { id: 'acc1',   type: 'l2switch', name: 'SW-ACC-US-FLR1',  vlan: 10, ip: '10.1.99.11',  role: 'Agent Floor Switch',       x: 250, y: 330 },
+          { id: 'acc2',   type: 'l2switch', name: 'SW-ACC-US-FLR2',  vlan: 30, ip: '10.1.99.12',  role: 'QA / Guest Switch',        x: 690, y: 330 },
+          { id: 'agent1', type: 'pc',       name: 'PC-AGT-US01',     vlan: 10, ip: '10.1.10.11',  role: 'Agent Workstation',        x: 110, y: 470 },
+          { id: 'sip1',   type: 'phone',    name: 'SIP-US-201',      vlan: 20, ip: '10.1.20.11',  role: 'IP Softphone (DSCP EF)',   x: 270, y: 470 },
+          { id: 'pbx',    type: 'server',   name: 'SRV-CRM-PBX-US',  vlan: 40, ip: '10.1.40.10',  role: 'CRM Master & SIP PBX',     x: 430, y: 470 },
+          { id: 'sup1',   type: 'vip',      name: 'PC-SUP-US01',     vlan: 30, ip: '10.1.30.15',  role: 'Supervisor / QA Desk',     x: 630, y: 470 },
+          { id: 'ap',     type: 'ap',       name: 'AP-GUEST-US',     vlan: 50, ip: '10.1.50.5',   role: 'Lobby Guest AP',           x: 805, y: 470 }
+        ],
+        links: [
+          { id: 'l1', from: 'r1',   to: 'core',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l2', from: 'core', to: 'nvr',    type: 'straight', label: 'VLAN 99' },
+          { id: 'l3', from: 'core', to: 'acc1',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l4', from: 'core', to: 'acc2',   type: 'trunk',    label: '802.1Q Trunk' },
+          { id: 'l5', from: 'acc1', to: 'agent1', type: 'straight', label: 'VLAN 10' },
+          { id: 'l6', from: 'acc1', to: 'sip1',   type: 'straight', label: 'VLAN 20 (QoS)' },
+          { id: 'l7', from: 'acc1', to: 'pbx',    type: 'straight', label: 'VLAN 40' },
+          { id: 'l8', from: 'acc2', to: 'sup1',   type: 'straight', label: 'VLAN 30' },
+          { id: 'l9', from: 'acc2', to: 'ap',     type: 'straight', label: 'VLAN 50' }
+        ]
+      };
+    }
+    if (kind === 'wan') {
+      return {
+        vlans: clone(WAN_VLANS),
+        nodes: [
+          { id: 'ph_gw',  type: 'router', name: 'R1-PH-MNL-GW',   vlan: 99, ip: '172.16.1.1',  role: 'Philippines IPsec Peer', x: 245, y: 215 },
+          { id: 'us_gw',  type: 'router', name: 'R1-US-ATX-GW',   vlan: 99, ip: '172.16.1.2',  role: 'USA IPsec Peer',         x: 715, y: 215 },
+          { id: 'ph_sip', type: 'phone',  name: 'SIP-PH-101',     vlan: 20, ip: '10.63.20.11', role: 'PH Voice Extension',     x: 135, y: 400 },
+          { id: 'ph_crm', type: 'server', name: 'SRV-CRM-PBX-PH', vlan: 40, ip: '10.63.40.10', role: 'PH CRM & PBX Node',      x: 335, y: 400 },
+          { id: 'us_sip', type: 'phone',  name: 'SIP-US-201',     vlan: 20, ip: '10.1.20.11',  role: 'USA Voice Extension',    x: 625, y: 400 },
+          { id: 'us_crm', type: 'server', name: 'SRV-CRM-PBX-US', vlan: 40, ip: '10.1.40.10',  role: 'USA CRM Master Node',    x: 825, y: 400 },
+          { id: 'ph_ap',  type: 'ap',     name: 'AP-GUEST-PH',    vlan: 50, ip: '10.63.50.5',  role: 'PH Guest (Blocked)',     x: 235, y: 515 }
+        ],
+        links: [
+          { id: 'w1', from: 'ph_gw', to: 'us_gw',  type: 'trunk',     label: 'IPsec VPN 172.16.1.0/30' },
+          { id: 'w2', from: 'ph_gw', to: 'ph_sip', type: 'straight',  label: 'VLAN 20 (SIP)' },
+          { id: 'w3', from: 'ph_gw', to: 'ph_crm', type: 'straight',  label: 'VLAN 40 (CRM)' },
+          { id: 'w4', from: 'ph_gw', to: 'ph_ap',  type: 'crossover', label: 'VLAN 50 (ACL)' },
+          { id: 'w5', from: 'us_gw', to: 'us_sip', type: 'straight',  label: 'VLAN 20 (SIP)' },
+          { id: 'w6', from: 'us_gw', to: 'us_crm', type: 'straight',  label: 'VLAN 40 (CRM)' }
+        ]
+      };
+    }
+    return { vlans: clone(PH_VLANS), nodes: [], links: [] };
+  }
+
+  function getDeviceIcon(type, color = '#3730A3') {
+    const s = `stroke="${color}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+    switch (type) {
+      case 'router':   return `<svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" ${s} fill="#EEF2FF"/><path d="M8 12h8M12 8v8M9 9l6 6M15 9l-6 6" ${s} stroke-width="1.5"/></svg>`;
+      case 'l3switch': return `<svg width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" ${s} fill="#EEF2FF"/><path d="M7 10h4M13 14h4M9 8l2 2-2 2M15 12l-2 2 2 2" ${s} stroke-width="1.5"/></svg>`;
+      case 'l2switch': return `<svg width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2" ${s} fill="#F0FDFA"/><path d="M6 12h12M8 10l-2 2 2 2M16 10l2 2-2 2" ${s} stroke-width="1.5"/></svg>`;
+      case 'pc':       return `<svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" ${s}/><path d="M8 20h8M12 16v4" ${s}/></svg>`;
+      case 'phone':    return `<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2" ${s} fill="#EEF2FF"/><path d="M9 8h6M9 12h2M13 12h2M9 15h2M13 15h2" ${s}/></svg>`;
+      case 'vip':      return `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6" ${s}/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" ${s} fill="#F0FDFA"/></svg>`;
+      case 'ap':       return `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0" ${s}/><path d="M8.53 16.11a6 6 0 0 1 6.95 0" ${s}/><circle cx="12" cy="19" r="1.4" fill="${color}"/></svg>`;
+      case 'server':   return `<svg width="26" height="26" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5" ${s} fill="#EEF2FF"/><rect x="4" y="14" width="16" height="7" rx="1.5" ${s} fill="#EEF2FF"/><circle cx="8" cy="6.5" r="1" fill="${color}"/><circle cx="8" cy="17.5" r="1" fill="#0D9488"/></svg>`;
+      case 'printer':  return `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 9V3h12v6" ${s}/><rect x="3" y="9" width="18" height="8" rx="2" ${s}/><rect x="6" y="14" width="12" height="7" rx="1" ${s} fill="#fff"/></svg>`;
+      case 'cctv':     return `<svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="10" rx="2" ${s} fill="#F1F5F9"/><path d="M17 10l4-2v8l-4-2" ${s}/><circle cx="7" cy="12" r="1.4" fill="#E53935"/></svg>`;
+      default:         return `<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" ${s}/></svg>`;
+    }
+  }
+
+  /* ======================================================================
+   * 2. WORKSPACE STATE
+   * ====================================================================== */
+  let folderHandle = null;
+  const workspace = {
+    folderName: 'Call Center Workspace (PH & US)',
+    activeLayoutId: 'ph_default',
+    layouts: []
+  };
+  const state = {
+    selectedNodeId: null,
+    cableMode: null,
+    cableSourceId: null,
+    isSimulating: false,
+    leftOpen: true,
+    rightOpen: true,
+    activeTab: 'inspector',
+    editingVlanId: null,
+    nextSeq: 100
+  };
+
+  function seedDefaultLayouts() {
+    workspace.layouts = [
+      { id: 'ph_default',  name: 'Philippines Branch', folder: 'APAC — Manila / Imus', notes: 'Philippines Call Center Site (10.63.10–99.0/24).', canvasSize: '960x600', dirty: false, updatedAt: new Date().toISOString(), ...buildTemplate('philippines') },
+      { id: 'us_default',  name: 'USA Branch',         folder: 'North America — Austin', notes: 'USA Call Center HQ (10.1.10–99.0/24).',          canvasSize: '960x600', dirty: false, updatedAt: new Date().toISOString(), ...buildTemplate('usa') },
+      { id: 'wan_default', name: 'WAN Interconnect (PH ↔ USA)', folder: 'Global Backbone', notes: 'IPsec Site-to-Site VPN Tunnel (172.16.1.0/30).', canvasSize: '960x600', dirty: false, updatedAt: new Date().toISOString(), ...buildTemplate('wan') }
+    ];
+    workspace.activeLayoutId = 'ph_default';
+  }
+
+  function loadWorkspace() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.layouts) && parsed.layouts.length > 0) {
+          workspace.folderName = parsed.folderName || 'Call Center Workspace (PH & US)';
+          workspace.activeLayoutId = parsed.activeLayoutId || parsed.layouts[0].id;
+          workspace.layouts = parsed.layouts;
+          return;
+        }
+      }
+    } catch (_) { /* ignore */ }
+    seedDefaultLayouts();
+  }
+
+  const getActiveLayout = () => workspace.layouts.find(l => l.id === workspace.activeLayoutId) || workspace.layouts[0];
+  const getVlanMeta = (vlanId) => {
+    const layout = getActiveLayout();
+    return layout.vlans.find(v => v.id === Number(vlanId)) || layout.vlans[0] || { id: 1, color: '#3730A3', name: 'Default', subnet: '10.63.1.0/24', gw: '10.63.1.1', policy: '' };
+  };
+
+  function markDirty(isDirty = true) {
+    const l = getActiveLayout();
+    if (!l) return;
+    l.dirty = isDirty;
+    renderFolderStrip();
+  }
+
+  function persistWorkspaceToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        folderName: workspace.folderName,
+        activeLayoutId: workspace.activeLayoutId,
+        layouts: workspace.layouts
+      }));
+    } catch (_) { /* ignore */ }
+  }
+
+  /* ======================================================================
+   * 3. DOM REFERENCES
+   * ====================================================================== */
+  const sidebarLeft = document.getElementById('sidebar-left');
+  const sidebarRight = document.getElementById('sidebar-right');
+  const btnToggleLeft = document.getElementById('btn-toggle-left');
+  const btnToggleRight = document.getElementById('btn-toggle-right');
+  const edgeTabLeft = document.getElementById('edge-tab-left');
+  const edgeTabRight = document.getElementById('edge-tab-right');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const cableStatusBadge = document.getElementById('cable-status-badge');
+  const folderNameText = document.getElementById('folder-name-text');
+  const layoutTabsEl = document.getElementById('layout-tabs');
+  const saveStatusEl = document.getElementById('save-status');
+  const activeSubtitleEl = document.getElementById('active-subtitle');
+  const vlanCountBadge = document.getElementById('vlan-count-badge');
+
+  const canvasWrapper = document.getElementById('canvas-wrapper');
+  const canvasStage = document.getElementById('canvas-stage');
+  const svgLayer = document.getElementById('network-svg');
+  const nodesLayer = document.getElementById('nodes-layer');
+  const paletteEl = document.getElementById('device-palette');
+  const vlanLegendEl = document.getElementById('vlan-legend');
+  const mappingTbody = document.getElementById('mapping-tbody');
+  const inspectorEl = document.getElementById('inspector-content');
+  const cliOutputEl = document.getElementById('cli-output');
+  const simLogEl = document.getElementById('sim-log');
+  const modeIndicator = document.getElementById('mode-indicator');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  function addLog(text, cls = 'log-muted') {
+    const div = document.createElement('div'); div.className = cls;
+    div.textContent = `[${new Date().toLocaleTimeString([], { hour12: false })}] ${text}`;
+    simLogEl.appendChild(div); simLogEl.scrollTop = simLogEl.scrollHeight;
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  /* ======================================================================
+   * 4. FOLDER STRIP, SAVE (Ctrl+S), PICK FOLDER & IMPORT
+   * ====================================================================== */
+  function renderFolderStrip() {
+    const active = getActiveLayout();
+    folderNameText.textContent = workspace.folderName;
+    activeSubtitleEl.textContent = `${workspace.folderName} · ${active.name}`;
+    activeSubtitleEl.title = `${workspace.folderName} · ${active.name}`;
+
+    layoutTabsEl.innerHTML = '';
+    workspace.layouts.forEach(l => {
+      const btn = document.createElement('button');
+      btn.className = 'layout-tab' + (l.id === workspace.activeLayoutId ? ' active' : '');
+      const label = (l.id === 'ph_default' && l.id === workspace.activeLayoutId) ? `${l.name} [ACTIVE]` : l.name;
+      btn.innerHTML = `${l.dirty ? '<span class="dirty-dot"></span>' : ''}${label}`;
+      btn.addEventListener('click', () => switchLayout(l.id));
+      btn.addEventListener('dblclick', () => { switchLayout(l.id); openEditLayoutModal(); });
+      layoutTabsEl.appendChild(btn);
+    });
+
+    if (active.dirty) {
+      saveStatusEl.textContent = 'Unsaved ●';
+      saveStatusEl.classList.add('unsaved');
+    } else {
+      saveStatusEl.textContent = 'Saved ✓';
+      saveStatusEl.classList.remove('unsaved');
+    }
+  }
+
+  function applyCanvasSize() {
+    const layout = getActiveLayout();
+    const [w, h] = (layout.canvasSize || '960x600').split('x').map(Number);
+    canvasStage.style.minWidth = `${w || 960}px`;
+    canvasStage.style.minHeight = `${h || 600}px`;
+  }
+
+  function switchLayout(id) {
+    if (id === workspace.activeLayoutId) return;
+    workspace.activeLayoutId = id;
+    state.selectedNodeId = null;
+    state.cableMode = null;
+    state.cableSourceId = null;
+    document.querySelectorAll('.cable-btn').forEach(b => b.classList.toggle('active', b.dataset.cable === 'select'));
+    if (cableStatusBadge) cableStatusBadge.textContent = 'Select';
+    renderAll();
+    persistWorkspaceToStorage();
+    addLog(`Switched to layout: ${getActiveLayout().name}`, 'log-info');
+  }
+
+  async function saveActiveLayout(silentToast = false) {
+    const layout = getActiveLayout();
+    layout.dirty = false;
+    layout.updatedAt = new Date().toISOString();
+    persistWorkspaceToStorage();
+    renderFolderStrip();
+
+    const filename = `${slugify(layout.name)}.json`;
+    const json = JSON.stringify(layout, null, 2);
+
+    if (folderHandle && folderHandle.getFileHandle) {
+      try {
+        const fh = await folderHandle.getFileHandle(filename, { create: true });
+        const writable = await fh.createWritable();
+        await writable.write(json);
+        await writable.close();
+        if (!silentToast) showToast(`Saved ${filename} to "${folderHandle.name}"!`);
+        addLog(`Saved ${filename} directly to OS folder "${folderHandle.name}".`, 'log-ok');
+        return;
+      } catch (err) {
+        addLog(`OS folder write fallback to localStorage (${err.message}).`, 'log-muted');
+      }
+    }
+
+    if (!silentToast) showToast(`Saved "${layout.name}" to ${workspace.folderName}!`);
+    addLog(`Saved "${layout.name}" to ${workspace.folderName} (localStorage).`, 'log-ok');
+  }
+
+  async function pickFolder() {
+    if (window.showDirectoryPicker) {
+      try {
+        folderHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        workspace.folderName = folderHandle.name;
+        persistWorkspaceToStorage();
+        renderFolderStrip();
+        showToast(`Linked folder: ${folderHandle.name}`);
+        addLog(`Linked OS folder "${folderHandle.name}" for Ctrl+S saving.`, 'log-ok');
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    const layout = getActiveLayout();
+    const filename = `${slugify(layout.name)}.json`;
+    downloadFile(filename, JSON.stringify(layout, null, 2), 'application/json');
+    showToast(`Folder API unavailable — downloaded ${filename}`);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (!mod) return;
+    const key = e.key.toLowerCase();
+    if (key === 'n') {
+      e.preventDefault();
+      openNewLayoutModal();
+    } else if (key === 's') {
+      e.preventDefault();
+      saveActiveLayout(false);
+    }
+  });
+
+  /* ======================================================================
+   * 5. FILE MENU, FOLDER DIRECTORIES, EDIT FOLDER & MODALS
+   * ====================================================================== */
+  const DIRECTORY_PRESETS = {
+    marketing: {
+      folderName: 'Marketing Directory',
+      label: 'Marketing Office',
+      vlans: [
+        { id: 10, color: '#0D9488', name: 'Campaign Reception & Desk',  subnet: '192.168.10.0/24', gw: '192.168.10.1', policy: 'High availability, QoS for VoIP & inquiry desks' },
+        { id: 20, color: '#3730A3', name: 'Brand Assets & CRM Server',  subnet: '192.168.20.0/24', gw: '192.168.20.1', policy: 'Strict ACLs — isolated from Guest Wi-Fi & Analytics Lab' },
+        { id: 30, color: '#0891B2', name: 'Creative & Video Editing',   subnet: '192.168.30.0/24', gw: '192.168.30.1', policy: 'High-bandwidth staff access to Brand Assets & CRM' },
+        { id: 40, color: '#B45309', name: 'Social Media Analytics Lab', subnet: '192.168.40.0/24', gw: '192.168.40.1', policy: 'Whitelisted analytics tools; isolated from CRM Vault' },
+        { id: 50, color: '#64748B', name: 'Client & Media Guest Wi-Fi', subnet: '192.168.50.0/24', gw: '192.168.50.1', policy: 'Internet-only; explicit DENY to VLAN 20, 30, 99' },
+        { id: 99, color: '#4338CA', name: 'IT Mgmt & NAS Backup',       subnet: '192.168.99.0/24', gw: '192.168.99.1', policy: 'Native VLAN; SSH/SNMP & NAS backup stream' }
+      ]
+    },
+    admissions: {
+      folderName: 'Admissions Directory',
+      label: 'Admissions Office',
+      vlans: [
+        { id: 10, color: '#0D9488', name: 'Front Desk & Inquiry Kiosks',     subnet: '192.168.10.0/24', gw: '192.168.10.1', policy: 'High availability, QoS for VoIP & inquiry terminals' },
+        { id: 20, color: '#3730A3', name: 'Applicant Database & Verification',subnet: '192.168.20.0/24', gw: '192.168.20.1', policy: 'Strict ACLs — isolated from Guest Wi-Fi & Testing Lab' },
+        { id: 30, color: '#0891B2', name: 'Counseling & Interview Rooms',    subnet: '192.168.30.0/24', gw: '192.168.30.1', policy: 'Authenticated staff access to Applicant DB (TCP 443)' },
+        { id: 40, color: '#B45309', name: 'Entrance Exam & Testing Lab',     subnet: '192.168.40.0/24', gw: '192.168.40.1', policy: 'Exam-only whitelist; outbound internet restricted' },
+        { id: 50, color: '#64748B', name: 'Applicant & Parent Guest Wi-Fi',  subnet: '192.168.50.0/24', gw: '192.168.50.1', policy: 'Internet-only; explicit DENY to VLAN 20, 30, 99' },
+        { id: 99, color: '#4338CA', name: 'Network Admin & CCTV Security',   subnet: '192.168.99.0/24', gw: '192.168.99.1', policy: 'Native VLAN; SSH/SNMP management & NVR stream' }
+      ]
+    },
+    basic_education: {
+      folderName: 'Basic Education Directory',
+      label: 'Basic Education',
+      vlans: [
+        { id: 10, color: '#2DD4BF', name: 'Principal & Faculty Rooms',   subnet: '192.168.10.0/24', gw: '192.168.10.1', policy: 'Authorized HTTPS access to LMS & Grading DB' },
+        { id: 20, color: '#6366F1', name: 'K-12 LMS & Student Records',  subnet: '192.168.20.0/24', gw: '192.168.20.1', policy: 'Protected student records & attendance servers' },
+        { id: 30, color: '#0891B2', name: 'Smart Classrooms & AV',       subnet: '192.168.30.0/24', gw: '192.168.30.1', policy: 'Projectors, interactive boards & teacher Wi-Fi' },
+        { id: 40, color: '#E9B949', name: 'Elem & HS Computer Lab',      subnet: '192.168.40.0/24', gw: '192.168.40.1', policy: 'Content-filtered lab stations' },
+        { id: 50, color: '#64748B', name: 'Parent & Campus Guest Wi-Fi', subnet: '192.168.50.0/24', gw: '192.168.50.1', policy: 'Internet-only; DENY internal VLANs' },
+        { id: 99, color: '#475569', name: 'IT Mgmt & Campus CCTV',       subnet: '192.168.99.0/24', gw: '192.168.99.1', policy: 'Native VLAN; SSH/SNMP & NVR security' }
+      ]
+    },
+    colleges: {
+      folderName: 'Colleges Directory',
+      label: 'Colleges Edition',
+      vlans: [
+        { id: 10, color: '#2DD4BF', name: 'Dean & Faculty Offices',   subnet: '192.168.10.0/24', gw: '192.168.10.1', policy: 'Authorized HTTPS access to College Servers & LMS' },
+        { id: 20, color: '#6366F1', name: 'College Servers & LMS',    subnet: '192.168.20.0/24', gw: '192.168.20.1', policy: 'Protected LMS & DB; guarded by ACL-PROTECT-COL-SERVERS' },
+        { id: 30, color: '#0891B2', name: 'Academic & Research Labs', subnet: '192.168.30.0/24', gw: '192.168.30.1', policy: 'High-bandwidth research access; controlled LMS upload' },
+        { id: 40, color: '#E9B949', name: 'Student Computer Labs',    subnet: '192.168.40.0/24', gw: '192.168.40.1', policy: 'Filtered lab workstations; isolated from admin mgmt' },
+        { id: 50, color: '#64748B', name: 'Student & Guest Wi-Fi',    subnet: '192.168.50.0/24', gw: '192.168.50.1', policy: 'Internet-only; explicit DENY to VLAN 20 & VLAN 99' },
+        { id: 99, color: '#4338CA', name: 'Network Management',       subnet: '192.168.99.0/24', gw: '192.168.99.1', policy: 'Native VLAN; SSH/SNMP management & CCTV NVR' }
+      ]
+    },
+    accounting: {
+      folderName: 'Accounting Directory',
+      label: 'Accounting Office',
+      vlans: [
+        { id: 10, color: '#2DD4BF', name: 'Cashiering & Collections',  subnet: '192.168.10.0/24', gw: '192.168.10.1', policy: 'POS & tuition payment counters; HTTPS to ERP' },
+        { id: 20, color: '#6366F1', name: 'ERP & Ledger Database',     subnet: '192.168.20.0/24', gw: '192.168.20.1', policy: 'Strict ACL isolation — encrypted ledger backups' },
+        { id: 30, color: '#0891B2', name: 'Auditing & Bookkeeping',    subnet: '192.168.30.0/24', gw: '192.168.30.1', policy: 'Read/write ERP access for finance officers' },
+        { id: 40, color: '#E9B949', name: 'Disbursement & Payroll',    subnet: '192.168.40.0/24', gw: '192.168.40.1', policy: 'Isolated payroll terminals' },
+        { id: 50, color: '#64748B', name: 'Visitor / Vendor Wi-Fi',    subnet: '192.168.50.0/24', gw: '192.168.50.1', policy: 'Internet-only; explicit DENY to VLAN 10–40 & 99' },
+        { id: 99, color: '#475569', name: 'Management & CCTV',         subnet: '192.168.99.0/24', gw: '192.168.99.1', policy: 'Native VLAN; SSH/SNMP & vault CCTV NVR' }
+      ]
+    }
+  };
+
+  const newLayoutModal = document.getElementById('new-layout-modal');
+  const editLayoutModal = document.getElementById('edit-layout-modal');
+  const vlanManagerModal = document.getElementById('vlan-manager-modal');
+  const mappingModal = document.getElementById('mapping-modal');
+  const editFolderModal = document.getElementById('edit-folder-modal');
+  const newFolderModal = document.getElementById('new-folder-modal');
+  const fileMenuWrap = document.getElementById('file-menu-wrap');
+  const btnFileMenu = document.getElementById('btn-file-menu');
+  const fileDropdown = document.getElementById('file-dropdown');
+
+  function closeFileMenu() {
+    fileDropdown.classList.remove('open');
+    btnFileMenu.setAttribute('aria-expanded', 'false');
+  }
+  btnFileMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = fileDropdown.classList.toggle('open');
+    btnFileMenu.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!fileMenuWrap.contains(e.target)) closeFileMenu();
+  });
+
+  function openEditFolderModal() {
+    document.getElementById('inp-folder-name').value = workspace.folderName;
+    editFolderModal.classList.add('open');
+    setTimeout(() => document.getElementById('inp-folder-name').focus(), 40);
+  }
+  document.getElementById('btn-edit-folder').addEventListener('click', openEditFolderModal);
+  document.getElementById('folder-label').addEventListener('click', openEditFolderModal);
+  document.getElementById('btn-close-edit-folder').addEventListener('click', () => editFolderModal.classList.remove('open'));
+  document.getElementById('btn-cancel-edit-folder').addEventListener('click', () => editFolderModal.classList.remove('open'));
+  document.getElementById('btn-confirm-edit-folder').addEventListener('click', () => {
+    const name = document.getElementById('inp-folder-name').value.trim();
+    if (!name) { showToast('Folder name cannot be empty.'); return; }
+    workspace.folderName = name;
+    editFolderModal.classList.remove('open');
+    persistWorkspaceToStorage();
+    renderFolderStrip();
+    showToast(`Folder renamed to "${name}"`);
+    addLog(`Renamed active folder to "${name}".`, 'log-info');
+  });
+
+  function openNewFolderModal() {
+    document.getElementById('inp-new-folder-name').value = '';
+    document.getElementById('inp-new-folder-layout').value = '';
+    document.getElementById('inp-new-folder-template').value = 'philippines';
+    newFolderModal.classList.add('open');
+    setTimeout(() => document.getElementById('inp-new-folder-name').focus(), 40);
+  }
+  document.getElementById('btn-new-folder').addEventListener('click', openNewFolderModal);
+  document.getElementById('btn-close-new-folder').addEventListener('click', () => newFolderModal.classList.remove('open'));
+  document.getElementById('btn-cancel-new-folder').addEventListener('click', () => newFolderModal.classList.remove('open'));
+  document.getElementById('btn-confirm-new-folder').addEventListener('click', () => {
+    const folderName = document.getElementById('inp-new-folder-name').value.trim();
+    if (!folderName) { showToast('Please enter a folder name.'); return; }
+    const layoutName = document.getElementById('inp-new-folder-layout').value.trim() || `${folderName} — Main`;
+    const tpl = document.getElementById('inp-new-folder-template').value;
+    const data = buildTemplate(tpl);
+    const id = `folder_${slugify(folderName)}_${Date.now()}`;
+    workspace.folderName = folderName;
+    workspace.layouts.push({
+      id,
+      name: layoutName,
+      folder: folderName,
+      notes: `Custom folder "${folderName}" created by user.`,
+      canvasSize: '960x600',
+      dirty: true,
+      updatedAt: new Date().toISOString(),
+      ...data
+    });
+    workspace.activeLayoutId = id;
+
+    // Add the new folder as an expandable subfolder inside the File dropdown menu
+    const sep = fileDropdown.querySelector('.file-menu-sep');
+    if (sep) {
+      const group = document.createElement('div');
+      group.className = 'file-subfolder-group open';
+      group.innerHTML = `
+        <button type="button" class="file-subfolder-toggle">
+          <span class="sf-left"><span class="sf-chevron">▸</span> 📁 ${folderName}</span>
+          <span class="shortcut">custom</span>
+        </button>
+        <div class="file-subfolder-list">
+          <button class="file-menu-item">${layoutName} <span class="shortcut">${tpl}</span></button>
+        </div>
+      `;
+      group.querySelector('.file-subfolder-toggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        group.classList.toggle('open');
+      });
+      group.querySelector('.file-menu-item').addEventListener('click', () => {
+        closeFileMenu();
+        workspace.folderName = folderName;
+        switchLayout(id);
+        renderFolderStrip();
+        persistWorkspaceToStorage();
+        showToast(`Opened folder "${folderName}"`);
+      });
+      fileDropdown.insertBefore(group, sep);
+    }
+
+    newFolderModal.classList.remove('open');
+    state.selectedNodeId = null;
+    renderAll();
+    persistWorkspaceToStorage();
+    showToast(`Created folder "${folderName}"`);
+    addLog(`Created new folder "${folderName}" with layout "${layoutName}" (${tpl}).`, 'log-ok');
+  });
+
+  function openFolderDirectory(key, subId = null, subLabel = null) {
+    closeFileMenu();
+    if (key === 'call_center') {
+      workspace.folderName = 'Call Center Workspace (PH & US)';
+      switchLayout(subId || 'ph_default');
+      renderFolderStrip(); persistWorkspaceToStorage();
+      showToast(`Opened Call Center: ${getActiveLayout().name}`);
+      return;
+    }
+    const preset = DIRECTORY_PRESETS[key];
+    if (!preset) return;
+    workspace.folderName = preset.folderName;
+    const layoutName = subLabel ? `${preset.label} — ${subLabel}` : preset.label;
+    const id = subLabel ? `dir_${key}_${slugify(subLabel)}` : `dir_${key}`;
+    const existing = workspace.layouts.find(l => l.id === id);
+    if (existing) {
+      workspace.activeLayoutId = existing.id;
+    } else {
+      const base = buildTemplate('philippines');
+      base.vlans = clone(preset.vlans);
+      base.nodes = base.nodes.map(n => {
+        const v = base.vlans.find(x => x.id === n.vlan);
+        const oct = v ? v.gw.split('.').slice(0, 3).join('.') : '192.168.10';
+        const last = n.ip.split('.')[3] || '10';
+        return { ...n, ip: `${oct}.${last}` };
+      });
+      workspace.layouts.push({
+        id, name: layoutName, folder: preset.folderName,
+        notes: `${preset.folderName} subfolder edition opened from File menu.`,
+        canvasSize: '960x600', dirty: false, updatedAt: new Date().toISOString(),
+        ...base
+      });
+      workspace.activeLayoutId = id;
+    }
+    state.selectedNodeId = null;
+    renderAll(); persistWorkspaceToStorage();
+    showToast(`Opened ${preset.folderName}: ${layoutName}`);
+    addLog(`Opened subfolder "${preset.folderName} / ${layoutName}".`, 'log-ok');
+  }
+
+  document.querySelectorAll('.file-subfolder-toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle.closest('.file-subfolder-group').classList.toggle('open');
+    });
+  });
+  document.querySelectorAll('[data-open-dir]').forEach(btn => {
+    btn.addEventListener('click', () => openFolderDirectory(btn.dataset.openDir, btn.dataset.sub || null, btn.dataset.subLabel || null));
+  });
+  document.getElementById('fm-new-folder').addEventListener('click', () => { closeFileMenu(); openNewFolderModal(); });
+  document.getElementById('fm-edit-folder').addEventListener('click', () => { closeFileMenu(); openEditFolderModal(); });
+  document.getElementById('fm-new-layout').addEventListener('click', () => { closeFileMenu(); openNewLayoutModal(); });
+  document.getElementById('fm-save-layout').addEventListener('click', () => { closeFileMenu(); saveActiveLayout(false); });
+  document.getElementById('fm-pick-folder').addEventListener('click', () => { closeFileMenu(); pickFolder(); });
+  document.getElementById('fm-import-json').addEventListener('click', () => { closeFileMenu(); document.getElementById('file-import-json').click(); });
+
+  function openNewLayoutModal() {
+    document.getElementById('new-layout-name').value = '';
+    document.getElementById('new-layout-folder').value = workspace.folderName;
+    document.getElementById('new-layout-template').value = 'philippines';
+    document.getElementById('new-layout-notes').value = '';
+    newLayoutModal.classList.add('open');
+    setTimeout(() => document.getElementById('new-layout-name').focus(), 40);
+  }
+  document.getElementById('btn-new-layout').addEventListener('click', openNewLayoutModal);
+  document.getElementById('btn-close-new-layout').addEventListener('click', () => newLayoutModal.classList.remove('open'));
+  document.getElementById('btn-cancel-new-layout').addEventListener('click', () => newLayoutModal.classList.remove('open'));
+  document.getElementById('btn-confirm-new-layout').addEventListener('click', () => {
+    const name = document.getElementById('new-layout-name').value.trim() || `New Layout ${workspace.layouts.length + 1}`;
+    const folder = document.getElementById('new-layout-folder').value.trim() || workspace.folderName;
+    const tpl = document.getElementById('new-layout-template').value;
+    const notes = document.getElementById('new-layout-notes').value.trim();
+    const data = buildTemplate(tpl);
+    const id = 'layout_' + Date.now();
+    workspace.layouts.push({ id, name, folder, notes, canvasSize: '960x600', dirty: true, updatedAt: new Date().toISOString(), ...data });
+    workspace.activeLayoutId = id;
+    newLayoutModal.classList.remove('open');
+    renderAll(); persistWorkspaceToStorage();
+    showToast(`Created layout: ${name}`);
+    addLog(`Created new layout "${name}" (${tpl} template).`, 'log-ok');
+  });
+
+  function openEditLayoutModal() {
+    const l = getActiveLayout();
+    document.getElementById('edit-layout-name').value = l.name;
+    document.getElementById('edit-layout-folder').value = l.folder || '';
+    document.getElementById('edit-layout-size').value = l.canvasSize || '960x600';
+    document.getElementById('edit-layout-notes').value = l.notes || '';
+    editLayoutModal.classList.add('open');
+  }
+  document.getElementById('btn-edit-layout').addEventListener('click', openEditLayoutModal);
+  document.getElementById('btn-close-edit-layout').addEventListener('click', () => editLayoutModal.classList.remove('open'));
+  document.getElementById('btn-cancel-edit-layout').addEventListener('click', () => editLayoutModal.classList.remove('open'));
+  document.getElementById('btn-confirm-edit-layout').addEventListener('click', () => {
+    const l = getActiveLayout();
+    l.name = document.getElementById('edit-layout-name').value.trim() || l.name;
+    l.folder = document.getElementById('edit-layout-folder').value.trim();
+    l.canvasSize = document.getElementById('edit-layout-size').value;
+    l.notes = document.getElementById('edit-layout-notes').value.trim();
+    editLayoutModal.classList.remove('open');
+    markDirty(true); applyCanvasSize(); updateCLI();
+    showToast(`Updated layout "${l.name}"`);
+  });
+
+  document.getElementById('btn-dup-layout').addEventListener('click', () => {
+    const src = getActiveLayout(); const copy = clone(src);
+    copy.id = 'layout_' + Date.now(); copy.name = `${src.name} (Copy)`; copy.dirty = true;
+    workspace.layouts.push(copy); workspace.activeLayoutId = copy.id;
+    renderAll(); persistWorkspaceToStorage();
+    showToast(`Duplicated as "${copy.name}"`);
+  });
+  document.getElementById('btn-del-layout').addEventListener('click', () => {
+    if (workspace.layouts.length <= 1) { showToast('Cannot delete the last remaining layout.'); return; }
+    const cur = getActiveLayout();
+    workspace.layouts = workspace.layouts.filter(l => l.id !== cur.id);
+    workspace.activeLayoutId = workspace.layouts[0].id; state.selectedNodeId = null;
+    renderAll(); persistWorkspaceToStorage();
+    showToast(`Deleted layout "${cur.name}"`);
+  });
+  document.getElementById('btn-save-layout').addEventListener('click', () => saveActiveLayout(false));
+  document.getElementById('btn-pick-folder').addEventListener('click', pickFolder);
+  document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('file-import-json').click());
+  document.getElementById('file-import-json').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(reader.result);
+        const id = 'layout_' + Date.now();
+        const layout = {
+          id, name: obj.name || file.name.replace(/\.json$/i, ''),
+          folder: obj.folder || workspace.folderName, notes: obj.notes || 'Imported from JSON',
+          canvasSize: obj.canvasSize || '960x600', dirty: true, updatedAt: new Date().toISOString(),
+          vlans: Array.isArray(obj.vlans) && obj.vlans.length ? obj.vlans : clone(PH_VLANS),
+          nodes: Array.isArray(obj.nodes) ? obj.nodes : [],
+          links: Array.isArray(obj.links) ? obj.links : []
+        };
+        workspace.layouts.push(layout); workspace.activeLayoutId = id;
+        renderAll(); persistWorkspaceToStorage();
+        showToast(`Imported "${layout.name}"`);
+      } catch (_) { showToast('Invalid JSON file.'); }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  function resetVlanForm() {
+    state.editingVlanId = null;
+    document.getElementById('vlan-form-heading').textContent = 'Add New VLAN';
+    document.getElementById('btn-vf-save').textContent = 'Add VLAN';
+    document.getElementById('vf-id').value = '';
+    document.getElementById('vf-id').disabled = false;
+    document.getElementById('vf-name').value = '';
+    document.getElementById('vf-color').value = '#3730A3';
+    document.getElementById('vf-subnet').value = '';
+    document.getElementById('vf-gw').value = '';
+    document.getElementById('vf-policy').value = '';
+  }
+
+  function renderVlanManagerTable() {
+    const layout = getActiveLayout();
+    const tbody = document.getElementById('vlan-manager-tbody');
+    tbody.innerHTML = layout.vlans.map(v => `
+      <tr>
+        <td><span class="badge" style="background:${v.color};">VLAN ${v.id}</span></td>
+        <td><strong>${v.name}</strong></td>
+        <td style="font-family:var(--mono); font-size:11px;">${v.subnet}<br/><span style="color:var(--text-muted);">GW: ${v.gw}</span></td>
+        <td style="font-size:11.5px;">${v.policy || '—'}</td>
+        <td style="text-align:right; white-space:nowrap;">
+          <button class="btn btn-xs btn-soft" data-edit-vlan="${v.id}">Rename / Edit</button>
+          <button class="btn btn-xs btn-danger" data-del-vlan="${v.id}">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('[data-edit-vlan]').forEach(b => b.addEventListener('click', () => {
+      const id = Number(b.dataset.editVlan); const v = layout.vlans.find(x => x.id === id); if (!v) return;
+      state.editingVlanId = id;
+      document.getElementById('vlan-form-heading').textContent = `Edit / Rename VLAN ${id}`;
+      document.getElementById('btn-vf-save').textContent = 'Save VLAN';
+      document.getElementById('vf-id').value = v.id; document.getElementById('vf-id').disabled = true;
+      document.getElementById('vf-name').value = v.name; document.getElementById('vf-color').value = v.color;
+      document.getElementById('vf-subnet').value = v.subnet; document.getElementById('vf-gw').value = v.gw;
+      document.getElementById('vf-policy').value = v.policy || '';
+    }));
+    tbody.querySelectorAll('[data-del-vlan]').forEach(b => b.addEventListener('click', () => {
+      const id = Number(b.dataset.delVlan);
+      if (layout.nodes.some(n => Number(n.vlan) === id)) { showToast(`Cannot delete VLAN ${id} — assigned to active nodes.`); return; }
+      layout.vlans = layout.vlans.filter(x => x.id !== id);
+      markDirty(true); renderVlanManagerTable(); renderLegendAndMapping(); renderInspector(); updateCLI();
+      showToast(`Deleted VLAN ${id}`);
+    }));
+  }
+
+  function openVlanManager(prefillEditId = null) {
+    resetVlanForm(); renderVlanManagerTable(); vlanManagerModal.classList.add('open');
+    if (prefillEditId !== null) {
+      const btn = document.querySelector(`[data-edit-vlan="${prefillEditId}"]`);
+      if (btn) btn.click();
+    }
+  }
+  document.getElementById('btn-add-vlan').addEventListener('click', () => openVlanManager());
+  document.getElementById('btn-manage-vlans').addEventListener('click', () => openVlanManager());
+  document.getElementById('btn-close-vlan-manager').addEventListener('click', () => vlanManagerModal.classList.remove('open'));
+  document.getElementById('btn-vf-reset').addEventListener('click', resetVlanForm);
+  document.getElementById('btn-vf-save').addEventListener('click', () => {
+    const layout = getActiveLayout();
+    const id = Number(document.getElementById('vf-id').value);
+    const name = document.getElementById('vf-name').value.trim();
+    const color = document.getElementById('vf-color').value || '#3730A3';
+    const subnet = document.getElementById('vf-subnet').value.trim() || `10.63.${id || 60}.0/24`;
+    const gw = document.getElementById('vf-gw').value.trim() || `10.63.${id || 60}.1`;
+    const policy = document.getElementById('vf-policy').value.trim() || 'Standard segmented policy';
+    if (!id || id < 1 || id > 4094 || !name) { showToast('Enter a valid VLAN ID (1–4094) and Name.'); return; }
+    if (state.editingVlanId !== null) {
+      const v = layout.vlans.find(x => x.id === state.editingVlanId);
+      if (v) { v.name = name; v.color = color; v.subnet = subnet; v.gw = gw; v.policy = policy; }
+      showToast(`Renamed VLAN ${id} → ${name}`);
+    } else {
+      if (layout.vlans.some(x => x.id === id)) { showToast(`VLAN ${id} already exists.`); return; }
+      layout.vlans.push({ id, name, color, subnet, gw, policy }); layout.vlans.sort((a, b) => a.id - b.id);
+      showToast(`Created VLAN ${id} (${name})`);
+    }
+    resetVlanForm(); markDirty(true); renderVlanManagerTable(); renderLegendAndMapping(); renderNodes(); renderInspector(); updateCLI();
+  });
+
+  document.getElementById('btn-open-mapping').addEventListener('click', () => mappingModal.classList.add('open'));
+  document.getElementById('btn-close-mapping').addEventListener('click', () => mappingModal.classList.remove('open'));
+  [newLayoutModal, editLayoutModal, vlanManagerModal, mappingModal, editFolderModal, newFolderModal].forEach(m => {
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  /* ======================================================================
+   * 6. SIDEBARS, ACCORDIONS, EDGE TABS & QUICK-BAR
+   * ====================================================================== */
+  const isMobileDrawerMode = () => window.matchMedia('(max-width: 899px)').matches;
+  function setAccordionState(key, isOpen) {
+    const sec = document.getElementById(`acc-${key}`); if (!sec) return;
+    sec.classList.toggle('open', isOpen);
+    const t = sec.querySelector('.accordion-trigger'); if (t) t.setAttribute('aria-expanded', String(isOpen));
+  }
+  function switchTab(name) {
+    state.activeTab = name;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    syncQuickbarActive();
+  }
+  function syncQuickbarActive() {
+    document.getElementById('qb-palette').classList.toggle('active', state.leftOpen && document.getElementById('acc-palette').classList.contains('open'));
+    document.getElementById('qb-cables').classList.toggle('active', state.leftOpen && document.getElementById('acc-cables').classList.contains('open'));
+    document.getElementById('qb-legend').classList.toggle('active', state.leftOpen && document.getElementById('acc-legend').classList.contains('open'));
+    document.getElementById('qb-inspector').classList.toggle('active', state.rightOpen && state.activeTab === 'inspector');
+    document.getElementById('qb-ai').classList.toggle('active', state.rightOpen && state.activeTab === 'ai');
+    document.getElementById('qb-cli').classList.toggle('active', state.rightOpen && state.activeTab === 'cli');
+  }
+  function syncLayoutUI() {
+    if (isMobileDrawerMode()) {
+      sidebarLeft.classList.remove('collapsed'); sidebarRight.classList.remove('collapsed');
+      sidebarLeft.classList.toggle('drawer-open', state.leftOpen);
+      sidebarRight.classList.toggle('drawer-open', state.rightOpen);
+      drawerBackdrop.classList.toggle('open', state.leftOpen || state.rightOpen);
+      edgeTabLeft.classList.remove('visible'); edgeTabRight.classList.remove('visible');
+    } else {
+      sidebarLeft.classList.remove('drawer-open'); sidebarRight.classList.remove('drawer-open');
+      drawerBackdrop.classList.remove('open');
+      sidebarLeft.classList.toggle('collapsed', !state.leftOpen);
+      sidebarRight.classList.toggle('collapsed', !state.rightOpen);
+      edgeTabLeft.classList.toggle('visible', !state.leftOpen);
+      edgeTabRight.classList.toggle('visible', !state.rightOpen);
+    }
+    btnToggleLeft.textContent = state.leftOpen ? '« Palette' : 'Palette »';
+    btnToggleLeft.classList.toggle('active', state.leftOpen);
+    btnToggleRight.textContent = state.rightOpen ? 'Inspector / AI »' : '« Inspector / AI';
+    btnToggleRight.classList.toggle('active', state.rightOpen);
+    syncQuickbarActive();
+  }
+  const toggleLeft = () => { state.leftOpen = !state.leftOpen; if (isMobileDrawerMode() && state.leftOpen) state.rightOpen = false; syncLayoutUI(); };
+  const toggleRight = () => { state.rightOpen = !state.rightOpen; if (isMobileDrawerMode() && state.rightOpen) state.leftOpen = false; syncLayoutUI(); };
+  btnToggleLeft.addEventListener('click', toggleLeft); btnToggleRight.addEventListener('click', toggleRight);
+  edgeTabLeft.addEventListener('click', toggleLeft); edgeTabRight.addEventListener('click', toggleRight);
+  document.getElementById('btn-close-left-drawer').addEventListener('click', () => { state.leftOpen = false; syncLayoutUI(); });
+  document.getElementById('btn-close-right-drawer').addEventListener('click', () => { state.rightOpen = false; syncLayoutUI(); });
+  drawerBackdrop.addEventListener('click', () => { state.leftOpen = false; state.rightOpen = false; syncLayoutUI(); });
+
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const f = pill.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+      setAccordionState('palette', f === 'all' || f === 'palette');
+      setAccordionState('cables', f === 'all' || f === 'cables');
+      setAccordionState('legend', f === 'all' || f === 'legend');
+      syncQuickbarActive();
+    });
+  });
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const sec = trigger.closest('.accordion-section');
+      const isOpen = sec.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen)); syncQuickbarActive();
+    });
+  });
+  document.querySelectorAll('.qb-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.quick;
+      if (t === 'palette' || t === 'cables' || t === 'legend') {
+        state.leftOpen = true; if (isMobileDrawerMode()) state.rightOpen = false;
+        setAccordionState(t, true); syncLayoutUI();
+        document.getElementById(`acc-${t}`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        if (state.rightOpen && state.activeTab === t) state.rightOpen = false;
+        else { state.rightOpen = true; if (isMobileDrawerMode()) state.leftOpen = false; switchTab(t); }
+        syncLayoutUI();
+      }
+    });
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  let lastMobile = isMobileDrawerMode();
+  if (lastMobile) { state.leftOpen = false; state.rightOpen = false; }
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobileDrawerMode();
+    if (nowMobile !== lastMobile) { lastMobile = nowMobile; state.leftOpen = !nowMobile; state.rightOpen = !nowMobile; }
+    syncLayoutUI();
+  });
+
+  /* ======================================================================
+   * 7. RENDER PALETTE, LEGEND, MAPPING, CANVAS & INSPECTOR
+   * ====================================================================== */
+  function initPalette() {
+    paletteEl.innerHTML = '';
+    DEVICE_TYPES.forEach(d => {
+      const el = document.createElement('div'); el.className = 'palette-item'; el.draggable = true;
+      el.innerHTML = `${getDeviceIcon(d.type, '#3730A3')}<span>${d.label}</span>`;
+      el.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', d.type));
+      el.addEventListener('click', () => {
+        spawnNode(d.type, canvasWrapper.scrollLeft + canvasWrapper.clientWidth / 2 + (Math.random() * 80 - 40), canvasWrapper.scrollTop + canvasWrapper.clientHeight / 2 + (Math.random() * 60 - 30));
+        if (isMobileDrawerMode()) { state.leftOpen = false; syncLayoutUI(); }
+      });
+      paletteEl.appendChild(el);
+    });
+  }
+
+  function renderLegendAndMapping() {
+    const layout = getActiveLayout();
+    vlanCountBadge.textContent = `${layout.vlans.length} VLANs`;
+    vlanLegendEl.innerHTML = layout.vlans.map(v => `
+      <div class="vlan-pill" data-quick-edit-vlan="${v.id}" title="Click to rename/edit VLAN ${v.id}">
+        <span class="vlan-dot" style="background:${v.color};"></span>
+        <strong>VLAN ${v.id}</strong><span>${v.name}</span>
+      </div>
+    `).join('');
+    vlanLegendEl.querySelectorAll('[data-quick-edit-vlan]').forEach(p => p.addEventListener('click', () => openVlanManager(Number(p.dataset.quickEditVlan))));
+    mappingTbody.innerHTML = layout.vlans.map(v => `
+      <tr>
+        <td><span class="badge" style="background:${v.color};">VLAN ${v.id}</span></td>
+        <td><strong>${v.name}</strong></td>
+        <td style="font-family:var(--mono); font-size:11px;">${v.subnet}<br/><span style="color:var(--text-muted);">GW: ${v.gw}</span></td>
+        <td style="font-size:11.5px;">${v.policy || '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderLinks() {
+    const layout = getActiveLayout(); svgLayer.innerHTML = '';
+    const ns = 'http://www.w3.org/2000/svg';
+    layout.links.forEach(link => {
+      const a = layout.nodes.find(n => n.id === link.from);
+      const b = layout.nodes.find(n => n.id === link.to);
+      if (!a || !b) return;
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+      line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+      let stroke = '#0D9488', width = '2.4', dash = '';
+      if (link.type === 'trunk') { stroke = '#3730A3'; width = '3.6'; }
+      else if (link.type === 'crossover') { stroke = '#B45309'; width = '2.6'; dash = '6,4'; }
+      line.setAttribute('stroke', stroke); line.setAttribute('stroke-width', width);
+      if (dash) line.setAttribute('stroke-dasharray', dash);
+      line.setAttribute('stroke-linecap', 'round'); line.style.cursor = 'pointer';
+      line.addEventListener('click', (e) => {
+        e.stopPropagation(); layout.links = layout.links.filter(l => l.id !== link.id);
+        markDirty(true); renderLinks(); updateCLI();
+      });
+      svgLayer.appendChild(line);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const txt = link.label || (link.type === 'trunk' ? '802.1Q Trunk' : link.type);
+      const w = txt.length * 5.8 + 10;
+      const rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', mx - w / 2); rect.setAttribute('y', my - 8);
+      rect.setAttribute('width', w); rect.setAttribute('height', 15); rect.setAttribute('rx', 7);
+      rect.style.fill = 'var(--surface)'; rect.setAttribute('stroke', stroke); rect.setAttribute('stroke-width', '1');
+      const text = document.createElementNS(ns, 'text');
+      text.setAttribute('x', mx); text.setAttribute('y', my + 3);
+      text.setAttribute('text-anchor', 'middle'); text.setAttribute('font-size', '8.8'); text.setAttribute('font-weight', '700'); text.setAttribute('fill', stroke);
+      text.textContent = txt;
+      svgLayer.appendChild(rect); svgLayer.appendChild(text);
+    });
+  }
+
+  function renderNodes() {
+    const layout = getActiveLayout(); nodesLayer.innerHTML = '';
+    layout.nodes.forEach(node => {
+      const meta = getVlanMeta(node.vlan);
+      const el = document.createElement('div'); el.className = 'net-node';
+      if (state.selectedNodeId === node.id) el.classList.add('selected');
+      if (state.cableSourceId === node.id) el.classList.add('cable-source');
+      el.style.left = `${node.x}px`; el.style.top = `${node.y}px`;
+      el.innerHTML = `
+        <span class="node-vlan-badge" style="background:${meta.color};">VLAN ${node.vlan}</span>
+        ${getDeviceIcon(node.type, meta.color)}
+        <div class="node-name" title="${node.name}">${node.name}</div>
+        <div class="node-ip">${node.ip}</div>
+      `;
+      let dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
+      const onDown = (e) => {
+        if (e.button && e.button !== 0) return; e.stopPropagation();
+        const pt = e.touches ? e.touches[0] : e;
+        dragging = true; moved = false; startX = pt.clientX; startY = pt.clientY; origX = node.x; origY = node.y;
+        document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp);
+        document.addEventListener('touchmove', onMove, { passive: false }); document.addEventListener('touchend', onUp);
+      };
+      const onMove = (e) => {
+        if (!dragging) return; if (e.touches) e.preventDefault();
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - startX, dy = pt.clientY - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        if (moved && !state.cableMode) {
+          node.x = Math.max(74, Math.min(canvasStage.clientWidth - 74, origX + dx));
+          node.y = Math.max(65, Math.min(canvasStage.clientHeight - 50, origY + dy));
+          el.style.left = `${node.x}px`; el.style.top = `${node.y}px`; renderLinks();
+        }
+      };
+      const onUp = () => {
+        dragging = false;
+        document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp);
+        document.removeEventListener('touchmove', onMove); document.removeEventListener('touchend', onUp);
+        if (moved) markDirty(true); else handleNodeClick(node.id);
+      };
+      el.addEventListener('mousedown', onDown); el.addEventListener('touchstart', onDown, { passive: true });
+      nodesLayer.appendChild(el);
+    });
+  }
+
+  function handleNodeClick(id) {
+    const layout = getActiveLayout();
+    if (state.cableMode) {
+      if (!state.cableSourceId) { state.cableSourceId = id; modeIndicator.textContent = `Cable (${state.cableMode}): Select destination`; renderNodes(); }
+      else if (state.cableSourceId !== id) {
+        const dst = layout.nodes.find(n => n.id === id);
+        if (!layout.links.some(l => (l.from === state.cableSourceId && l.to === id) || (l.from === id && l.to === state.cableSourceId))) {
+          const label = state.cableMode === 'trunk' ? '802.1Q Trunk' : state.cableMode === 'crossover' ? 'Crossover' : `VLAN ${dst.vlan}`;
+          layout.links.push({ id: 'l_' + Date.now(), from: state.cableSourceId, to: id, type: state.cableMode, label });
+          markDirty(true);
+        }
+        state.cableSourceId = null; renderLinks(); renderNodes(); updateCLI();
+        modeIndicator.textContent = `Cable (${state.cableMode}): Click first device to link`;
+      }
+      return;
+    }
+    state.selectedNodeId = id; state.rightOpen = true;
+    if (isMobileDrawerMode()) state.leftOpen = false;
+    switchTab('inspector'); syncLayoutUI(); renderNodes(); renderInspector();
+  }
+
+  function spawnNode(type, x, y) {
+    const layout = getActiveLayout();
+    const def = DEVICE_TYPES.find(d => d.type === type) || DEVICE_TYPES[3];
+    const meta = getVlanMeta(def.defaultVlan);
+    const id = 'n_' + (state.nextSeq++);
+    const prefixIp = layout.id === 'us_default' ? `10.1.${meta.id}` : `10.63.${meta.id}`;
+    const node = {
+      id, type, name: `${def.prefix}-${state.nextSeq - 99}`, vlan: meta.id,
+      ip: `${prefixIp}.${20 + (state.nextSeq % 200)}`, role: def.label,
+      x: Math.max(74, Math.min(canvasStage.clientWidth - 74, x)),
+      y: Math.max(65, Math.min(canvasStage.clientHeight - 50, y))
+    };
+    layout.nodes.push(node); state.selectedNodeId = id;
+    markDirty(true); renderNodes(); renderInspector(); updateCLI();
+    addLog(`Added ${node.name} (${node.ip}) on VLAN ${node.vlan}.`, 'log-info');
+  }
+
+  canvasStage.addEventListener('dragover', (e) => e.preventDefault());
+  canvasStage.addEventListener('drop', (e) => {
+    e.preventDefault(); const type = e.dataTransfer.getData('text/plain'); if (!type) return;
+    const rect = canvasStage.getBoundingClientRect(); spawnNode(type, e.clientX - rect.left, e.clientY - rect.top);
+  });
+
+  function renderInspector() {
+    const layout = getActiveLayout();
+    const node = layout.nodes.find(n => n.id === state.selectedNodeId);
+    if (!node) {
+      inspectorEl.innerHTML = `<div class="empty-state">Select any device on the canvas to inspect and edit its <strong>Name, IP Address, VLAN, Role,</strong> or delete the node.</div>`;
+      return;
+    }
+    inspectorEl.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        ${getDeviceIcon(node.type, getVlanMeta(node.vlan).color)}
+        <div><div style="font-weight:700; font-size:13.5px;">${node.name}</div><div style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">${node.type}</div></div>
+      </div>
+      <div class="form-group"><label>Hostname / Label</label><input id="inp-name" type="text" value="${node.name}" /></div>
+      <div class="form-group">
+        <label>Assigned VLAN</label>
+        <select id="inp-vlan">
+          ${layout.vlans.map(v => `<option value="${v.id}" ${node.vlan == v.id ? 'selected' : ''}>VLAN ${v.id} — ${v.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label>IP Address</label><input id="inp-ip" type="text" value="${node.ip}" /></div>
+      <div class="form-group"><label>Device Role</label><input id="inp-role" type="text" value="${node.role || ''}" /></div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="btn btn-primary" id="btn-save-node" style="flex:1; justify-content:center;">Apply Changes</button>
+        <button class="btn btn-danger" id="btn-delete-node">Delete Node</button>
+      </div>
+    `;
+    document.getElementById('btn-save-node').addEventListener('click', () => {
+      node.name = document.getElementById('inp-name').value.trim() || node.name;
+      node.vlan = Number(document.getElementById('inp-vlan').value);
+      node.ip = document.getElementById('inp-ip').value.trim();
+      node.role = document.getElementById('inp-role').value.trim();
+      markDirty(true); renderNodes(); renderLinks(); updateCLI(); showToast(`Updated ${node.name}`);
+    });
+    document.getElementById('btn-delete-node').addEventListener('click', () => {
+      layout.links = layout.links.filter(l => l.from !== node.id && l.to !== node.id);
+      layout.nodes = layout.nodes.filter(n => n.id !== node.id);
+      state.selectedNodeId = null; markDirty(true); renderLinks(); renderNodes(); renderInspector(); updateCLI();
+    });
+  }
+
+  /* ======================================================================
+   * 8. CISCO IOS CLI GENERATOR (PH & USA + VOIP QOS + IPSEC VPN + ACL)
+   * ====================================================================== */
+  function generateCiscoCLI() {
+    const layout = getActiveLayout();
+    const isUS = layout.id === 'us_default';
+    const baseNet = isUS ? '10.1' : '10.63';
+    const peerBase = isUS ? '10.63' : '10.1';
+    const gwHost = isUS ? 'R1-US-ATX-GW' : 'R1-PH-MNL-GW';
+    const swHost = isUS ? 'SW-CORE-US' : 'SW-CORE-PH';
+    const tunnelIp = isUS ? '172.16.1.2' : '172.16.1.1';
+    const peerPub = isUS ? '203.177.12.10' : '198.51.100.50';
+    const vlanList = layout.vlans.map(v => v.id).join(',');
+
+    const lines = [
+      '! ============================================================',
+      `! OmniVLAN Creator Hub — Call Center Edition (PH & USA)`,
+      `! Active Layout: ${layout.name}`,
+      '! Sites: Philippines (10.63.x.0/24) <-> USA (10.1.x.0/24)',
+      '! ============================================================',
+      `hostname ${gwHost}`,
+      'interface GigabitEthernet0/0', ' no ip address', ' no shutdown', '!'
+    ];
+    layout.vlans.filter(v => v.gw && v.gw !== 'ISP').forEach(v => {
+      lines.push(`interface GigabitEthernet0/0.${v.id}`, ` description ${v.name}`, ` encapsulation dot1Q ${v.id}${v.id === 99 ? ' native' : ''}`, ` ip address ${v.gw} 255.255.255.0`, '!');
+    });
+    lines.push('! --- VoIP / SIP Strict-Priority QoS (DSCP EF 46) ---');
+    lines.push('class-map match-any VOICE-SIP', ' match ip dscp ef', ' match protocol sip', '!');
+    lines.push('policy-map CALLCENTER-QOS', ' class VOICE-SIP', '  priority percent 35', ' class class-default', '  fair-queue', '!');
+    lines.push('! --- DHCP Pools ---');
+    layout.vlans.filter(v => [10,20,30,50].includes(v.id)).forEach(v => {
+      const slug = v.name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+      lines.push(`ip dhcp excluded-address ${baseNet}.${v.id}.1 ${baseNet}.${v.id}.9`);
+      lines.push(`ip dhcp pool POOL_${slug}`, ` network ${baseNet}.${v.id}.0 255.255.255.0`, ` default-router ${baseNet}.${v.id}.1`, ' dns-server 1.1.1.1 8.8.8.8');
+      if (v.id === 20) lines.push(` option 150 ip ${baseNet}.40.10`);
+      lines.push('!');
+    });
+    lines.push('! --- IPsec Site-to-Site VPN (PH <-> USA, 172.16.1.0/30) ---');
+    lines.push('crypto isakmp policy 10', ' encr aes 256', ' hash sha256', ' authentication pre-share', ' group 14');
+    lines.push(`crypto isakmp key CallCenterVPN_2026 address ${peerPub}`);
+    lines.push('crypto ipsec transform-set CC-TS esp-aes 256 esp-sha256-hmac');
+    lines.push('interface Tunnel0', ' description IPsec VPN Philippines <-> USA', ` ip address ${tunnelIp} 255.255.255.252`, ' tunnel mode ipsec ipv4', ' service-policy output CALLCENTER-QOS', '!');
+    lines.push(`ip route ${peerBase}.20.0 255.255.255.0 Tunnel0`);
+    lines.push(`ip route ${peerBase}.40.0 255.255.255.0 Tunnel0`, '!');
+    lines.push(`! --- ${swHost}: VLAN Database & 802.1Q Trunks ---`);
+    layout.vlans.forEach(v => {
+      const slug = v.name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+      lines.push(`vlan ${v.id}`, ` name ${slug}`);
+    });
+    lines.push('!', 'interface GigabitEthernet1/0/1', ` description Trunk to ${gwHost}`, ' switchport mode trunk', ' switchport trunk native vlan 99', ` switchport trunk allowed vlan ${vlanList}`, '!');
+    lines.push('! --- Security ACL: ACL-PROTECT-CALLCENTER-CRM ---');
+    lines.push('ip access-list extended ACL-PROTECT-CALLCENTER-CRM');
+    lines.push(` deny   ip ${baseNet}.50.0 0.0.0.255 ${baseNet}.10.0 0.0.0.255 log`);
+    lines.push(` deny   ip ${baseNet}.50.0 0.0.0.255 ${baseNet}.20.0 0.0.0.255 log`);
+    lines.push(` deny   ip ${baseNet}.50.0 0.0.0.255 ${baseNet}.40.0 0.0.0.255 log`);
+    lines.push(` deny   ip ${baseNet}.50.0 0.0.0.255 ${baseNet}.99.0 0.0.0.255 log`);
+    lines.push(` permit tcp ${baseNet}.10.0 0.0.0.255 host ${baseNet}.40.10 eq 443`);
+    lines.push(` permit udp ${baseNet}.20.0 0.0.0.255 host ${baseNet}.40.10 eq 5060`);
+    lines.push(' permit ip any any', '!');
+    lines.push('interface GigabitEthernet0/0.50', ' ip access-group ACL-PROTECT-CALLCENTER-CRM in', 'end', 'write memory');
+    return lines.join('\n');
+  }
+
+  function updateCLI() { cliOutputEl.textContent = generateCiscoCLI(); }
+
+  /* ======================================================================
+   * 9. LIVE ANIMATED PACKET SIMULATIONS
+   * ====================================================================== */
+  function animatePacket(fromId, toId, color, onDone) {
+    const layout = getActiveLayout();
+    const a = layout.nodes.find(n => n.id === fromId);
+    const b = layout.nodes.find(n => n.id === toId);
+    if (!a || !b) { if (onDone) onDone(); return; }
+    const ns = 'http://www.w3.org/2000/svg';
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('r', '7'); dot.setAttribute('fill', color); dot.style.stroke = 'var(--surface)'; dot.setAttribute('stroke-width', '2');
+    svgLayer.appendChild(dot);
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 680);
+      const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+      dot.setAttribute('cx', a.x + (b.x - a.x) * ease); dot.setAttribute('cy', a.y + (b.y - a.y) * ease);
+      if (t < 1) requestAnimationFrame(step); else { dot.remove(); if (onDone) onDone(); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  function runPacketSimulation() {
+    const layout = getActiveLayout();
+    if (state.isSimulating || layout.nodes.length < 2) return;
+    state.isSimulating = true; modeIndicator.classList.add('mode-sim');
+
+    if (layout.id === 'wan_default') {
+      modeIndicator.textContent = 'Simulating IPsec VPN SIP Voice: PH → USA';
+      addLog('--- Cross-Site SIP/VoIP Trace over IPsec VPN (172.16.1.0/30) ---', 'log-info');
+      const seq = [
+        ['ph_sip', 'ph_gw',  '#6366F1', 'SIP-PH-101 sends DSCP EF voice packet (VLAN 20)'],
+        ['ph_gw',  'us_gw',  '#3730A3', 'IPsec Tunnel0 forwards encrypted RTP stream PH → USA'],
+        ['us_gw',  'us_sip', '#0D9488', 'SUCCESS: SIP-US-201 (10.1.20.11) answered! (Jitter < 3ms)']
+      ];
+      let i = 0;
+      const next = () => {
+        if (i >= seq.length) { state.isSimulating = false; modeIndicator.classList.remove('mode-sim'); return; }
+        const [f, t, c, m] = seq[i++];
+        addLog(m, i === seq.length ? 'log-ok' : 'log-info');
+        animatePacket(f, t, c, next);
+      };
+      next();
+    } else if (layout.nodes.some(n => n.id === 'sip1') && layout.nodes.some(n => n.id === 'pbx')) {
+      modeIndicator.textContent = `Simulating SIP/VoIP Call Flow on ${layout.name}`;
+      addLog(`--- VoIP / SIP Call Registration Flow (${layout.name}) ---`, 'log-info');
+      const seq = [
+        ['sip1', 'acc1', '#6366F1', 'IP Softphone sends SIP INVITE (VLAN 20, DSCP EF 46)'],
+        ['acc1', 'core', '#3730A3', 'Access switch tags 802.1Q VLAN 20 with strict priority'],
+        ['core', 'r1',   '#3730A3', 'Core switch routes voice traffic to Branch Gateway'],
+        ['r1',   'core', '#4338CA', 'Gateway permits VLAN 20 → PBX/CRM VLAN 40 (UDP 5060)'],
+        ['core', 'acc1', '#4338CA', '802.1Q VLAN 40 frame forwarded down Trunk'],
+        ['acc1', 'pbx',  '#0D9488', 'SUCCESS: SRV-CRM-PBX registered call! (RTT 1ms)']
+      ];
+      let i = 0;
+      const next = () => {
+        if (i >= seq.length) { state.isSimulating = false; modeIndicator.classList.remove('mode-sim'); modeIndicator.textContent = `Select / Drag Mode — ${layout.name} Active`; return; }
+        const [f, t, c, m] = seq[i++];
+        addLog(m, i === seq.length ? 'log-ok' : 'log-info');
+        animatePacket(f, t, c, next);
+      };
+      next();
+    } else {
+      const a = layout.nodes[0], b = layout.nodes[layout.nodes.length - 1];
+      animatePacket(a.id, b.id, '#0D9488', () => {
+        addLog(`SUCCESS: ${b.name} (${b.ip}) replied to ICMP Echo.`, 'log-ok');
+        state.isSimulating = false; modeIndicator.classList.remove('mode-sim');
+      });
+    }
+  }
+
+  function runAclDropDemo() {
+    const layout = getActiveLayout();
+    if (state.isSimulating || layout.nodes.length < 2) return;
+    state.isSimulating = true;
+    addLog('--- ACL Security Test: Guest Wi-Fi (VLAN 50) → CRM/PBX (VLAN 40) ---', 'log-drop');
+    const ap = layout.nodes.find(n => n.vlan === 50) || layout.nodes[layout.nodes.length - 1];
+    const gw = layout.nodes.find(n => n.type === 'router') || layout.nodes[0];
+    animatePacket(ap.id, gw.id, '#E9B949', () => {
+      addLog(`${ap.name} (VLAN 50) attempts unauthorized access to CRM/PBX`, 'log-muted');
+      addLog('DROPPED by ACL-PROTECT-CALLCENTER-CRM: deny ip VLAN 50 → VLAN 10/20/40/99 (log)', 'log-drop');
+      state.isSimulating = false;
+    });
+  }
+
+  document.getElementById('btn-run-sim').addEventListener('click', runPacketSimulation);
+  document.getElementById('btn-sim-acl').addEventListener('click', runAclDropDemo);
+  document.getElementById('sim-console-toggle').addEventListener('click', () => document.getElementById('sim-console').classList.toggle('collapsed'));
+
+  /* Cable Buttons */
+  document.querySelectorAll('.cable-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.cable;
+      if (mode === 'select' || state.cableMode === mode) {
+        state.cableMode = null; state.cableSourceId = null;
+        document.querySelectorAll('.cable-btn').forEach(b => b.classList.toggle('active', b.dataset.cable === 'select'));
+        cableStatusBadge.textContent = 'Select'; modeIndicator.classList.remove('mode-cable');
+        modeIndicator.textContent = `Select / Drag Mode — ${getActiveLayout().name} Active`;
+      } else {
+        document.querySelectorAll('.cable-btn').forEach(b => b.classList.remove('active'));
+        state.cableMode = mode; state.cableSourceId = null; btn.classList.add('active');
+        cableStatusBadge.textContent = mode; modeIndicator.classList.add('mode-cable');
+        modeIndicator.textContent = `Cable (${mode}): Click first device to link`;
+        if (isMobileDrawerMode()) { state.leftOpen = false; syncLayoutUI(); }
+      }
+      renderNodes();
+    });
+  });
+  document.getElementById('btn-clear-links').addEventListener('click', () => {
+    getActiveLayout().links = []; markDirty(true); renderLinks(); updateCLI();
+  });
+
+  /* Offline AI Assistant */
+  function appendMsg(html, isUser = false) {
+    const div = document.createElement('div'); div.className = `msg ${isUser ? 'msg-user' : 'msg-ai'}`;
+    div.innerHTML = html; chatMessages.appendChild(div); chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function handleAIPrompt(raw) {
+    const text = raw.trim(); if (!text) return;
+    appendMsg(text, true);
+    const q = text.toLowerCase();
+    setTimeout(() => {
+      if (q.includes('philippines') || q.includes('usa') || q.includes('compare') || q.includes('subnet')) {
+        appendMsg(`<strong>Philippines vs USA Call Center Subnets:</strong><pre>Philippines: 10.63.{10,20,30,40,50,99}.0/24\nUSA:         10.1.{10,20,30,40,50,99}.0/24\nWAN VPN:     172.16.1.0/30 (IPsec IKEv2)</pre>`);
+      } else if (q.includes('vpn') || q.includes('ipsec') || q.includes('wan') || q.includes('tunnel')) {
+        appendMsg(`<strong>IPsec Site-to-Site VPN (PH ↔ USA):</strong><br/>Connects <code>R1-PH-MNL-GW</code> (<code>172.16.1.1</code>) to <code>R1-US-ATX-GW</code> (<code>172.16.1.2</code>). Only <code>VLAN 20 (SIP/VoIP)</code> and <code>VLAN 40 (CRM/PBX)</code> traverse the encrypted tunnel.`);
+      } else if (q.includes('qos') || q.includes('voip') || q.includes('sip') || q.includes('voice')) {
+        appendMsg(`<strong>VoIP / SIP QoS:</strong><br/>All IP phones on <code>VLAN 20</code> are marked <code>DSCP EF (46)</code> and placed in a strict-priority queue (<code>priority percent 35</code>) inside <code>CALLCENTER-QOS</code> to prevent choppy audio during peak call volume.`);
+      } else if (q.includes('crm') || q.includes('pci') || q.includes('isolation') || q.includes('acl')) {
+        appendMsg(`<strong><code>ACL-PROTECT-CALLCENTER-CRM</code>:</strong><br/>Blocks <code>VLAN 50 (Guest Wi-Fi)</code> from reaching Agent PCs (<code>VLAN 10</code>), VoIP Phones (<code>VLAN 20</code>), CRM/PBX (<code>VLAN 40</code>), and IT Mgmt (<code>VLAN 99</code>). Click <em>"Test Guest → CRM/PBX ACL Drop"</em> above the canvas to simulate.`);
+      } else {
+        appendMsg(`Ask me about <strong>PH vs USA subnets</strong>, <strong>IPsec VPN</strong>, <strong>VoIP / SIP QoS</strong>, <strong>CRM/PCI isolation</strong>, or <strong>ACL-PROTECT-CALLCENTER-CRM</strong>.`);
+      }
+    }, 180);
+  }
+  document.querySelectorAll('.chip-btn').forEach(c => c.addEventListener('click', () => handleAIPrompt(c.dataset.prompt)));
+  document.getElementById('btn-chat-send').addEventListener('click', () => { handleAIPrompt(chatInput.value); chatInput.value = ''; });
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { handleAIPrompt(chatInput.value); chatInput.value = ''; } });
+
+  /* Exporters */
+  document.getElementById('btn-copy-cli').addEventListener('click', () => {
+    const ta = document.createElement('textarea'); ta.value = cliOutputEl.textContent;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    showToast('Call Center Cisco IOS CLI copied!');
+  });
+  document.getElementById('btn-export-txt').addEventListener('click', () => {
+    downloadFile('call_center_ph_us_cisco_cli.txt', cliOutputEl.textContent, 'text/plain');
+    showToast('Exported call_center_ph_us_cisco_cli.txt');
+  });
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    downloadFile('call_center_ph_us_topology.json', JSON.stringify(getActiveLayout(), null, 2), 'application/json');
+    showToast('Exported call_center_ph_us_topology.json');
+  });
+  document.getElementById('btn-export-html').addEventListener('click', () => {
+    downloadFile('call_center_vlan_hub_snapshot.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html');
+    showToast('Exported call_center_vlan_hub_snapshot.html!');
+  });
+
+  function renderAll() {
+    applyCanvasSize(); renderFolderStrip(); renderLegendAndMapping();
+    renderLinks(); renderNodes(); renderInspector(); updateCLI();
+  }
+
+  loadWorkspace(); initPalette(); syncLayoutUI(); renderAll();
+})();
+
+  (function () {
+    var btn = document.getElementById('btn-theme');
+    var MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    var SUN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    function paint() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? SUN : MOON;
+      btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('omni-theme', next); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+</script>
+</body>
+</html>
